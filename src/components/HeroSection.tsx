@@ -11,7 +11,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
   return (
-    <section id="hospitality" className="relative w-full bg-[#faf8f5] py-10 sm:py-14 overflow-hidden">
+    <section id="hospitality" className="relative w-full bg-[#f5f3ed] py-10 sm:py-14 overflow-hidden">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
@@ -20,25 +20,25 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
             
             {/* Tagline / Category Label */}
             <div className="flex items-center gap-2.5 mb-5 sm:mb-7">
-              <span className="w-6 h-[1.5px] bg-[#6825a3]" />
-              <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.24em] uppercase text-[#6825a3]">
+              <span className="w-6 h-[1.5px] bg-[#8c7549]" />
+              <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.24em] uppercase text-[#8c7549]">
                 COMMERCIAL LAUNDRY SOLUTIONS
               </span>
             </div>
 
             {/* Giant Editorial Serif Headline */}
-            <h1 className="font-serif text-[46px] sm:text-[62px] xl:text-[74px] leading-[1.04] text-[#191024] font-medium tracking-[-0.02em] mb-7">
+            <h1 className="font-serif text-[46px] sm:text-[62px] xl:text-[74px] leading-[1.04] text-[#102f3a] font-medium tracking-[-0.02em] mb-7">
               <span>Fresh linen.</span>
               <br />
               <span>Fewer worries.</span>
               <br />
-              <span className="italic font-normal text-[#6d228f]">
+              <span className="italic font-normal text-[#8c7549]">
                 Better business.
               </span>
             </h1>
 
             {/* Subtitle Paragraph */}
-            <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#554a61] max-w-[480px] mb-9 font-normal">
+            <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#51616a] max-w-[480px] mb-9 font-normal">
               Behind every great guest experience is care you can feel. Discover a thoughtful approach to laundry for your business.
             </p>
 
@@ -47,18 +47,18 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
               
               <button
                 onClick={onOpenPlanCare}
-                className="group inline-flex items-center justify-center gap-3 bg-[#240a3e] hover:bg-[#3b1261] active:bg-[#18052b] text-white px-7 py-3.5 rounded text-[13.5px] font-medium tracking-wide shadow-[0_8px_20px_rgba(36,10,62,0.18)] hover:shadow-[0_12px_28px_rgba(36,10,62,0.25)] transition-all duration-200"
+                className="brand-button group inline-flex items-center justify-center gap-3 border px-7 py-3.5 rounded text-[13.5px] font-medium tracking-wide transition-all duration-200"
               >
                 <span>Let&apos;s talk laundry</span>
-                <ArrowUpRight className="w-4 h-4 text-purple-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-4 h-4 text-[#ddd0b0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
               <a
                 href="#industries"
-                className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#240a3e] hover:text-[#5e1c8a] transition-colors border-b border-[#240a3e]/40 hover:border-[#5e1c8a] pb-0.5"
+                className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#102f3a] hover:text-[#8c7549] transition-colors border-b border-[#102f3a]/40 hover:border-[#8c7549] pb-0.5"
               >
                 <span>Explore industry solutions</span>
-                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform text-[#6825a3]" />
+                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform text-[#8c7549]" />
               </a>
 
             </div>
@@ -67,11 +67,11 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
 
           {/* RIGHT COLUMN: Luxury Bed Visual with LW Art of Care Badge & Caption */}
           <div className="lg:col-span-6 xl:col-span-6">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(36,10,62,0.12)] border border-[#e8e2d8]">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(36,10,62,0.12)] border border-[#dedbd1]">
               
               <Image
-                src={assetPath("/images/hotel-bedroom-hero.jpg")}
-                alt="Luxury hotel bedroom suite with pristine fresh white linen duvet and pillows"
+                src={assetPath("/images/Modern%20Industrial%20Laundry%20Team.png")}
+                alt="Laundry team folding fresh linen in a modern industrial laundry facility"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

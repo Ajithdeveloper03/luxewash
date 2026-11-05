@@ -12,37 +12,33 @@ import ClientTestimonials from "@/components/ClientTestimonials";
 import FAQSection from "@/components/FAQSection";
 import PlanCareCTA from "@/components/PlanCareCTA";
 import SiteFooter from "@/components/SiteFooter";
-import PlanCareModal from "@/components/PlanCareModal";
+import ScrollReveal from "@/components/ScrollReveal";
+import CursorFoam from "@/components/CursorFoam";
 
 export default function Home() {
-  const [isPlanCareOpen, setIsPlanCareOpen] = useState(false);
-  const [selectedIndustry, setSelectedIndustry] = useState("Commercial Enterprise");
+  const [selectedIndustry, setSelectedIndustry] = useState("Other Business");
 
   const openPlanCare = (industry?: string) => {
     if (industry) setSelectedIndustry(industry);
-    setIsPlanCareOpen(true);
+    document.getElementById("partner-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   return (
     <main className="min-h-screen flex flex-col bg-[#faf8f5] text-[#191024]">
+      <CursorFoam />
       <Navbar onOpenPlanCare={openPlanCare} />
       <div id="facility">
         <IndustrialHeroBanner onOpenQuote={openPlanCare} />
       </div>
-      <RibbonBanner />
+      <ScrollReveal><RibbonBanner /></ScrollReveal>
       <HeroSection onOpenPlanCare={() => openPlanCare("Hotels & Resorts")} />
-      <IndustriesSection onSelectIndustry={openPlanCare} />
-      <ApproachSection onOpenPlanCare={() => openPlanCare()} />
-      <CommercialServicesSection onOpenQuote={openPlanCare} />
-      <ClientTestimonials />
-      <FAQSection />
-      <PlanCareCTA onOpenPlanCare={() => openPlanCare()} />
-      <SiteFooter />
-      <PlanCareModal
-        isOpen={isPlanCareOpen}
-        onClose={() => setIsPlanCareOpen(false)}
-        preSelectedIndustry={selectedIndustry}
-      />
+      <ScrollReveal><IndustriesSection onSelectIndustry={openPlanCare} /></ScrollReveal>
+      <ScrollReveal><ApproachSection onOpenPlanCare={() => openPlanCare()} /></ScrollReveal>
+      <ScrollReveal><CommercialServicesSection onOpenQuote={openPlanCare} /></ScrollReveal>
+      <ScrollReveal><ClientTestimonials /></ScrollReveal>
+      <ScrollReveal><FAQSection /></ScrollReveal>
+      <ScrollReveal><PlanCareCTA initialIndustry={selectedIndustry} /></ScrollReveal>
+      <ScrollReveal><SiteFooter /></ScrollReveal>
     </main>
   );
 }

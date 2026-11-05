@@ -18,18 +18,18 @@ export default function CommercialFacilitySection({ onOpenQuote }: CommercialFac
   ];
 
   return (
-    <section id="facility" className="relative w-full bg-[#170526] text-white py-24 sm:py-32 overflow-hidden">
+    <section id="facility" className="relative w-full bg-[#102f3a] text-white py-24 sm:py-32 overflow-hidden">
       
       {/* Background Graphic Grid */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#c084fc_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none" />
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#c6b384_1px,transparent_1px)] [background-size:28px_28px] pointer-events-none" />
 
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 relative z-10">
         
         {/* Top Header Matching Reference Image 1 */}
         <div className="max-w-3xl mb-12 sm:mb-16">
           <div className="flex items-center gap-2 mb-4">
-            <span className="w-5 h-[1.5px] bg-[#c084fc]" />
-            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-purple-300">
+            <span className="w-5 h-[1.5px] bg-[#c6b384]" />
+            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#b7c6bc]">
               INDUSTRIAL INFRASTRUCTURE
             </span>
           </div>
@@ -38,7 +38,7 @@ export default function CommercialFacilitySection({ onOpenQuote }: CommercialFac
             Commercial Laundry Excellence for Healthcare &amp; Hospitality
           </h2>
 
-          <p className="text-[15px] sm:text-[17px] leading-[1.7] text-purple-200/80 max-w-[640px]">
+          <p className="text-[15px] sm:text-[17px] leading-[1.7] text-[#d8ded3]/80 max-w-[640px]">
             Premium laundry solutions built for businesses that demand reliability, compliance, and pristine results. Medical-grade sanitization with industry-leading turnaround times.
           </p>
 
@@ -46,39 +46,39 @@ export default function CommercialFacilitySection({ onOpenQuote }: CommercialFac
           <div className="flex flex-wrap items-center gap-4 mt-8">
             <button
               onClick={onOpenQuote}
-              className="inline-flex items-center gap-2 bg-[#6b21a8] hover:bg-[#7e22ce] text-white px-7 py-3 rounded text-xs sm:text-sm font-semibold tracking-wide shadow-lg shadow-purple-950/60 transition-all hover:scale-102"
+              className="inline-flex items-center gap-2 bg-[#123743] hover:bg-[#1c4a55] text-white px-7 py-3 rounded text-xs sm:text-sm font-semibold tracking-wide shadow-lg shadow-[#102f3a]/60 transition-all hover:scale-102"
             >
               <span>Request Quote</span>
-              <ArrowUpRight className="w-4 h-4 text-purple-200" />
+              <ArrowUpRight className="w-4 h-4 text-[#d8ded3]" />
             </button>
 
             <a
               href="#approach"
-              className="inline-flex items-center gap-2 border border-purple-400/40 hover:border-purple-300 text-purple-100 hover:text-white px-6 py-3 rounded text-xs sm:text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 border border-[#6b9691]/40 hover:border-[#b7c6bc] text-[#e9e8df] hover:text-white px-6 py-3 rounded text-xs sm:text-sm font-medium transition-colors"
             >
               <span>View Processing Standards</span>
             </a>
           </div>
 
           {/* Trust Badges - Exactly as shown in Reference Image 1 */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10 pt-10 text-xs sm:text-[13px] text-purple-200/90 font-medium border-t border-purple-900/60 mt-10">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-10 pt-10 text-xs sm:text-[13px] text-[#d8ded3]/90 font-medium border-t border-[#123743]/60 mt-10">
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#c084fc]" />
+              <Building2 className="w-4 h-4 text-[#c6b384]" />
               <span>Serving 500+ Businesses</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#c084fc]" />
+              <Clock className="w-4 h-4 text-[#c6b384]" />
               <span>24/7 Operations</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#c084fc]" />
+              <ShieldCheck className="w-4 h-4 text-[#c6b384]" />
               <span>OSHA &amp; HLAC Compliant</span>
             </div>
           </div>
         </div>
 
         {/* Industrial Plant Facility Display */}
-        <div className="relative w-full rounded-sm overflow-hidden border border-purple-900/60 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+        <div className="relative w-full rounded-sm overflow-hidden border border-[#123743]/60 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
           
           <div className="relative aspect-[16/9] lg:aspect-[21/9] w-full">
             <Image
@@ -89,18 +89,18 @@ export default function CommercialFacilitySection({ onOpenQuote }: CommercialFac
               className="object-cover object-center"
             />
             {/* Subtle Gradient Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#140322]/90 via-transparent to-[#140322]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#123743]/90 via-transparent to-[#123743]/20" />
           </div>
 
           {/* Plant Stats Bar overlay at bottom of facility */}
-          <div className="bg-[#19052b]/95 border-t border-purple-900/60 p-6 sm:p-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-purple-900/40">
+          <div className="bg-[#102f3a]/95 border-t border-[#123743]/60 p-6 sm:p-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-[#123743]/40">
               {specs.map((item, i) => (
                 <div key={item.label} className={i !== 0 ? "pt-4 md:pt-0" : ""}>
                   <div className="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">
                     {item.value}
                   </div>
-                  <div className="text-[11px] font-sans uppercase tracking-[0.2em] text-purple-300/80 font-medium">
+                  <div className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#b7c6bc]/80 font-medium">
                     {item.label}
                   </div>
                 </div>

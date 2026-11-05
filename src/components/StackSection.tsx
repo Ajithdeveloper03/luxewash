@@ -9,7 +9,7 @@ export default function StackSection() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   return (
-    <section id="stats" className="w-full bg-[#0d0216] text-white overflow-hidden">
+    <section id="stats" className="w-full bg-[#102f3a] text-white overflow-hidden">
       
       {/* Full-Width Horizontal Composite Bar (Exact Reference Image Layout) */}
       <div className="w-full flex flex-col lg:flex-row items-stretch">
@@ -17,7 +17,7 @@ export default function StackSection() {
         {/* ======================================================== */}
         {/* LEFT BLOCK: Video / About Cleaning Section (~38% width)   */}
         {/* ======================================================== */}
-        <div className="relative w-full lg:w-[38%] py-8 px-6 sm:px-10 flex items-center justify-between overflow-hidden bg-gradient-to-r from-purple-800 via-purple-900 to-[#3b0d52]">
+        <div className="relative w-full lg:w-[38%] py-8 px-6 sm:px-10 flex items-center justify-between overflow-hidden bg-gradient-to-r from-[#1c4a55] via-[#123743] to-[#123743]">
           
           {/* Background Laundry Photo with Rich Purple Overlay */}
           <div className="absolute inset-0 z-0 opacity-25 mix-blend-overlay">
@@ -30,7 +30,7 @@ export default function StackSection() {
           </div>
 
           {/* Geometric Triangle Pattern Overlay (Exact match of Ref 1 texture on left) */}
-          <div className="absolute inset-0 z-0 opacity-15 pointer-events-none bg-[radial-gradient(#ffd700_1px,transparent_1px)] [background-size:16px_16px]" />
+          <div className="absolute inset-0 z-0 opacity-15 pointer-events-none bg-[radial-gradient(#c6b384_1px,transparent_1px)] [background-size:16px_16px]" />
 
           <div className="relative z-10 w-full flex items-center justify-center lg:justify-start gap-4 sm:gap-6">
             
@@ -61,7 +61,7 @@ export default function StackSection() {
               {/* Jagged Sawtooth Ring SVG */}
               <svg
                 viewBox="0 0 100 100"
-                className="absolute inset-0 w-full h-full fill-[#0d1f1c] group-hover:scale-105 transition-transform duration-300 drop-shadow-lg"
+                className="absolute inset-0 w-full h-full fill-[#123743] group-hover:scale-105 transition-transform duration-300 drop-shadow-lg"
               >
                 <polygon
                   points="50,2 56,12 67,6 70,18 82,16 81,28 92,30 87,41 97,46 89,55 96,63 86,69 89,81 77,82 76,94 65,90 60,100 50,93 40,100 35,90 24,94 23,82 11,81 14,69 4,63 11,55 3,46 13,41 8,30 19,28 18,16 30,18 33,6 44,12"
@@ -76,9 +76,9 @@ export default function StackSection() {
 
             {/* Text: ABOUT CLEANING — DEEP CLEANING IN YOUR CITY */}
             <div className="text-left text-white">
-              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-wider text-amber-300 mb-1">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#c6b384] mb-1">
                 <span>ABOUT CLEANING</span>
-                <span className="w-4 h-0.5 bg-amber-400 inline-block" />
+                <span className="w-4 h-0.5 bg-[#b49a68] inline-block" />
               </div>
 
               <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white leading-tight">
@@ -94,7 +94,7 @@ export default function StackSection() {
         {/* ======================================================== */}
         {/* RIGHT BLOCK: 4 Horizontal Stats Counters (~62% width)    */}
         {/* ======================================================== */}
-        <div className="w-full lg:w-[62%] py-8 px-6 sm:px-10 bg-[#071614]/95 lg:bg-[#071714] flex items-center justify-around border-t lg:border-t-0 lg:border-l border-emerald-950/40">
+        <div className="w-full lg:w-[62%] py-8 px-6 sm:px-10 bg-[#102f3a]/95 lg:bg-[#102f3a] flex items-center justify-around border-t lg:border-t-0 lg:border-l border-[#102f3a]/40">
           <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-4 items-center">
             
             {/* Stat 1: 950+ Happy Client */}
@@ -190,10 +190,10 @@ export default function StackSection() {
       {/* ======================================================== */}
       {isVideoModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-3xl bg-[#12041d] rounded-3xl overflow-hidden border-2 border-amber-400 shadow-2xl">
+          <div className="relative w-full max-w-3xl bg-[#102f3a] rounded-3xl overflow-hidden border-2 border-[#b49a68] shadow-2xl">
             {/* Header */}
-            <div className="p-4 bg-purple-950 flex items-center justify-between border-b border-purple-800">
-              <h4 className="text-sm font-bold text-amber-300">
+            <div className="p-4 bg-[#102f3a] flex items-center justify-between border-b border-[#1c4a55]">
+              <h4 className="text-sm font-bold text-[#c6b384]">
                 LUXE WASH — Deep Cleaning In Your City Tour
               </h4>
               <button
@@ -214,23 +214,23 @@ export default function StackSection() {
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col items-center justify-center text-center p-6">
-                <div className="w-20 h-20 rounded-full bg-amber-400 text-purple-950 flex items-center justify-center shadow-2xl animate-pulse mb-4">
+                <div className="w-20 h-20 rounded-full bg-[#b49a68] text-[#102f3a] flex items-center justify-center shadow-2xl animate-pulse mb-4">
                   <Play className="w-8 h-8 fill-current ml-1" />
                 </div>
                 <h5 className="text-xl font-black text-white mb-2">
                   Hospital-Grade Sanitization & Master Fabric Care
                 </h5>
-                <p className="text-xs text-purple-200 max-w-md">
+                <p className="text-xs text-[#d8ded3] max-w-md">
                   Experience how our temperature-calibrated wash drums and biological eco-enzymes clean deeper than any conventional laundromat.
                 </p>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="p-4 bg-purple-950 text-center">
+            <div className="p-4 bg-[#102f3a] text-center">
               <button
                 onClick={() => setIsVideoModalOpen(false)}
-                className="px-6 py-2 rounded-full bg-amber-400 text-purple-950 font-bold text-xs uppercase tracking-wider hover:bg-amber-300"
+                className="px-6 py-2 rounded-full bg-[#b49a68] text-[#102f3a] font-bold text-xs uppercase tracking-wider hover:bg-[#c6b384]"
               >
                 Close Video Preview
               </button>

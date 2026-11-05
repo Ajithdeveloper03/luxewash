@@ -37,11 +37,11 @@ export default function SearchModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-purple-100 overflow-hidden">
+      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-[#e9e8df] overflow-hidden">
         
         {/* Search Input Bar */}
-        <div className="p-4 border-b border-purple-100 flex items-center gap-3">
-          <Search className="w-5 h-5 text-purple-700 flex-shrink-0" />
+        <div className="p-4 border-b border-[#e9e8df] flex items-center gap-3">
+          <Search className="w-5 h-5 text-[#285c65] flex-shrink-0" />
           <input
             type="text"
             autoFocus
@@ -75,21 +75,21 @@ export default function SearchModal({
                     onSelectService(item.name);
                   }
                 }}
-                className="flex items-center justify-between p-3 rounded-xl hover:bg-purple-50 text-xs font-semibold text-slate-800 transition-colors group"
+                className="flex items-center justify-between p-3 rounded-xl hover:bg-[#f5f3ed] text-xs font-semibold text-slate-800 transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#356b71] bg-[#e9e8df] px-2 py-0.5 rounded-full">
                     {item.category}
                   </span>
-                  <span className="group-hover:text-purple-900">{item.name}</span>
+                  <span className="group-hover:text-[#123743]">{item.name}</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-purple-400 group-hover:text-purple-900 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#6b9691] group-hover:text-[#123743] group-hover:translate-x-0.5 transition-transform" />
               </a>
             ))
           )}
         </div>
 
-        <div className="p-3 bg-purple-50 text-center text-[11px] text-purple-700">
+        <div className="p-3 bg-[#f5f3ed] text-center text-[11px] text-[#285c65]">
           Press ESC or click outside to dismiss
         </div>
 

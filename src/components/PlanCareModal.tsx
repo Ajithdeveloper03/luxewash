@@ -52,22 +52,22 @@ export default function PlanCareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140522]/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#faf8f5] text-[#191024] border border-[#e4ded5] shadow-2xl rounded-sm max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102f3a]/70 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-2xl bg-[#f5f3ed] text-[#102f3a] border border-[#dedbd1] shadow-2xl rounded-sm max-h-[92vh] overflow-y-auto">
         
         {/* Modal Top Bar */}
-        <div className="sticky top-0 bg-[#faf8f5] border-b border-[#ece6dc] px-6 sm:px-8 py-5 flex items-center justify-between z-10">
+        <div className="sticky top-0 bg-[#f5f3ed] border-b border-[#dedbd1] px-6 sm:px-8 py-5 flex items-center justify-between z-10">
           <div>
-            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#6825a3] block">
+            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#8c7549] block">
               COMMERCIAL INQUIRY
             </span>
-            <h3 className="font-serif text-2xl font-semibold text-[#1e0a33] mt-0.5">
+            <h3 className="font-serif text-2xl font-semibold text-[#102f3a] mt-0.5">
               Plan Your Laundry Care
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded text-[#554a61] hover:text-[#1e0a33] hover:bg-purple-100/60 transition-colors"
+            className="p-1.5 rounded text-[#51616a] hover:text-[#102f3a] hover:bg-[#ebe3d2]/60 transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -76,16 +76,16 @@ export default function PlanCareModal({
 
         {isSubmitted ? (
           <div className="p-8 sm:p-12 text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-purple-100 text-[#6825a3] flex items-center justify-center mx-auto mb-2">
+            <div className="w-16 h-16 rounded-full bg-[#ebe3d2] text-[#8c7549] flex items-center justify-center mx-auto mb-2">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h4 className="font-serif text-3xl font-semibold text-[#1e0a33]">
+            <h4 className="font-serif text-3xl font-semibold text-[#102f3a]">
               Consultation Request Received
             </h4>
-            <p className="text-sm text-[#554a61] max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-[#51616a] max-w-md mx-auto leading-relaxed">
               Thank you, <strong>{contactName || "partner"}</strong>. A dedicated Commercial Accounts Director for <strong>{businessName || "your property"}</strong> will review your specifications and contact you within 2 business hours with route availability and sample test wash scheduling.
             </p>
-            <div className="p-4 bg-purple-50 border border-purple-200/60 rounded text-xs text-[#381156] max-w-md mx-auto text-left space-y-1">
+            <div className="p-4 bg-[#f5f1e8] border border-[#ddd0b0]/60 rounded text-xs text-[#1c4a55] max-w-md mx-auto text-left space-y-1">
               <div><strong>Reference ID:</strong> {referenceId}</div>
               <div><strong>Selected Industry:</strong> {industry}</div>
               {estimateSummary && <div><strong>Calculated Volume:</strong> {estimateSummary}</div>}
@@ -93,7 +93,7 @@ export default function PlanCareModal({
             <div className="pt-4">
               <button
                 onClick={handleReset}
-                className="bg-[#240a3e] hover:bg-[#3b1261] text-white px-8 py-3 rounded text-xs font-semibold uppercase tracking-wider transition-all"
+                className="bg-[#102f3a] hover:bg-[#1c4a55] text-white px-8 py-3 rounded text-xs font-semibold uppercase tracking-wider transition-all"
               >
                 Close &amp; Return to Overview
               </button>
@@ -104,7 +104,7 @@ export default function PlanCareModal({
             
             {/* Industry Selection */}
             <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-2.5">
+              <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-2.5">
                 Target Industry / Property Type
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -120,8 +120,8 @@ export default function PlanCareModal({
                     onClick={() => setIndustry(item)}
                     className={`py-2 px-2 text-xs font-medium rounded border text-center transition-all ${
                       industry === item
-                        ? "bg-[#240a3e] text-white border-[#240a3e]"
-                        : "bg-white text-[#554a61] border-[#ded7cc] hover:border-purple-300"
+                        ? "bg-[#102f3a] text-white border-[#102f3a]"
+                        : "bg-white text-[#51616a] border-[#dedbd1] hover:border-[#c6b384]"
                     }`}
                   >
                     {item}
@@ -133,7 +133,7 @@ export default function PlanCareModal({
             {/* Business & Contact Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-1.5">
+                <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-1.5">
                   Establishment / Company Name *
                 </label>
                 <input
@@ -142,12 +142,12 @@ export default function PlanCareModal({
                   placeholder="e.g. The Grand Carlton Hotel"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#ded7cc] focus:border-[#6825a3] focus:ring-1 focus:ring-[#6825a3] px-3.5 py-2.5 rounded outline-none"
+                  className="w-full text-sm bg-white border border-[#dedbd1] focus:border-[#8c7549] focus:ring-1 focus:ring-[#8c7549] px-3.5 py-2.5 rounded outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-1.5">
+                <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-1.5">
                   Contact Person &amp; Title *
                 </label>
                 <input
@@ -156,7 +156,7 @@ export default function PlanCareModal({
                   placeholder="e.g. Julian Cole, Operations Mgr"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#ded7cc] focus:border-[#6825a3] focus:ring-1 focus:ring-[#6825a3] px-3.5 py-2.5 rounded outline-none"
+                  className="w-full text-sm bg-white border border-[#dedbd1] focus:border-[#8c7549] focus:ring-1 focus:ring-[#8c7549] px-3.5 py-2.5 rounded outline-none"
                 />
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function PlanCareModal({
             {/* Email & Phone */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-1.5">
+                <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-1.5">
                   Business Email *
                 </label>
                 <input
@@ -173,12 +173,12 @@ export default function PlanCareModal({
                   placeholder="operations@grandcarlton.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#ded7cc] focus:border-[#6825a3] focus:ring-1 focus:ring-[#6825a3] px-3.5 py-2.5 rounded outline-none"
+                  className="w-full text-sm bg-white border border-[#dedbd1] focus:border-[#8c7549] focus:ring-1 focus:ring-[#8c7549] px-3.5 py-2.5 rounded outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-1.5">
+                <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-1.5">
                   Direct Phone Number *
                 </label>
                 <input
@@ -187,14 +187,14 @@ export default function PlanCareModal({
                   placeholder="+1 (555) 234-5678"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#ded7cc] focus:border-[#6825a3] focus:ring-1 focus:ring-[#6825a3] px-3.5 py-2.5 rounded outline-none"
+                  className="w-full text-sm bg-white border border-[#dedbd1] focus:border-[#8c7549] focus:ring-1 focus:ring-[#8c7549] px-3.5 py-2.5 rounded outline-none"
                 />
               </div>
             </div>
 
             {/* Weekly Volume */}
             <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-2">
+              <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-2">
                 Estimated Weekly Textile Weight
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -206,8 +206,8 @@ export default function PlanCareModal({
                       onClick={() => setWeeklyVolume(vol)}
                       className={`py-2 px-2 rounded border text-center font-medium transition-all ${
                         weeklyVolume === vol
-                          ? "bg-[#3c1263] text-white border-[#3c1263]"
-                          : "bg-white text-[#554a61] border-[#ded7cc]"
+                          ? "bg-[#1c4a55] text-white border-[#1c4a55]"
+                          : "bg-white text-[#51616a] border-[#dedbd1]"
                       }`}
                     >
                       {vol}
@@ -219,7 +219,7 @@ export default function PlanCareModal({
 
             {/* Textiles Included */}
             <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-2">
+              <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-2">
                 Textile Types Required
               </label>
               <div className="flex flex-wrap gap-2 text-xs">
@@ -239,8 +239,8 @@ export default function PlanCareModal({
                       onClick={() => toggleService(srv)}
                       className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                         isChecked
-                          ? "bg-purple-900 text-white border-purple-900"
-                          : "bg-white text-[#554a61] border-[#d8d0c4] hover:border-purple-300"
+                          ? "bg-[#123743] text-white border-[#123743]"
+                          : "bg-white text-[#51616a] border-[#dedbd1] hover:border-[#c6b384]"
                       }`}
                     >
                       {isChecked ? "✓ " : "+ "}
@@ -253,7 +253,7 @@ export default function PlanCareModal({
 
             {/* Notes */}
             <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#381156] mb-1.5">
+              <label className="block text-xs font-semibold tracking-wider uppercase text-[#1c4a55] mb-1.5">
                 Special Logistics, Turnaround, or Delivery Preferences
               </label>
               <textarea
@@ -261,7 +261,7 @@ export default function PlanCareModal({
                 placeholder="Mention specific pickup times, RFID tracking requirements, or current pain points..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full text-sm bg-white border border-[#ded7cc] focus:border-[#6825a3] focus:ring-1 focus:ring-[#6825a3] px-3.5 py-2.5 rounded outline-none resize-none"
+                className="w-full text-sm bg-white border border-[#dedbd1] focus:border-[#8c7549] focus:ring-1 focus:ring-[#8c7549] px-3.5 py-2.5 rounded outline-none resize-none"
               />
             </div>
 
@@ -269,12 +269,12 @@ export default function PlanCareModal({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 bg-[#240a3e] hover:bg-[#3b1261] text-white py-3.5 rounded text-xs font-semibold uppercase tracking-wider shadow-lg transition-all"
+                className="brand-button w-full flex items-center justify-center gap-2 rounded border py-3.5 text-xs font-semibold uppercase tracking-wider transition-all"
               >
                 <span>Submit Care Plan Request</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <p className="text-[11px] text-[#766b80] text-center mt-2.5">
+              <p className="text-[11px] text-[#51616a] text-center mt-2.5">
                 Includes complimentary 1-week pilot wash (up to 300 lbs) for qualified businesses.
               </p>
             </div>

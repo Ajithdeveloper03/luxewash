@@ -30,26 +30,26 @@ export default function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="w-full bg-[#faf8f5] py-10 sm:py-14 border-b border-[#ece6dc]">
+    <section id="faq" className="w-full bg-[#f5f3ed] py-10 sm:py-14 border-b border-[#dedbd1]">
       <div className="max-w-[980px] mx-auto px-5 sm:px-8">
         
         {/* Header */}
         <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[1.5px] bg-[#6825a3]" />
-            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#6825a3]">
+            <span className="w-4 h-[1.5px] bg-[#8c7549]" />
+            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#8c7549]">
               FREQUENTLY ASKED QUESTIONS
             </span>
-            <span className="w-4 h-[1.5px] bg-[#6825a3]" />
+            <span className="w-4 h-[1.5px] bg-[#8c7549]" />
           </div>
 
-          <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-[#191024] font-medium tracking-tight">
+          <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-[#102f3a] font-medium tracking-tight">
             Commercial Care Inquiries
           </h2>
         </div>
 
         {/* Accordion list */}
-        <div className="divide-y divide-[#e2dcd2] border-t border-b border-[#e2dcd2]">
+        <div className="divide-y divide-[#dedbd1] border-t border-b border-[#dedbd1]">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -59,16 +59,16 @@ export default function FAQSection() {
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
               >
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-[16px] sm:text-[18px] font-medium text-[#1e0a33] group-hover:text-[#6d228f] transition-colors pr-4">
+                  <h3 className="text-[16px] sm:text-[18px] font-medium text-[#102f3a] group-hover:text-[#8c7549] transition-colors pr-4">
                     {faq.q}
                   </h3>
-                  <div className="p-1 rounded text-[#6d228f] group-hover:bg-purple-100/70 transition-colors flex-shrink-0">
+                  <div className="p-1 rounded text-[#8c7549] group-hover:bg-[#ebe3d2]/70 transition-colors flex-shrink-0">
                     {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                   </div>
                 </div>
 
                 {isOpen && (
-                  <div className="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#554a61] pr-8 animate-fadeIn">
+                  <div className="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#51616a] pr-8 animate-fadeIn">
                     {faq.a}
                   </div>
                 )}

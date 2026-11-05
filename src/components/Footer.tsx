@@ -28,16 +28,16 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="bg-[#0f0318] text-purple-200 pt-16 pb-8 border-t border-purple-900/40 relative">
+    <footer id="contact" className="bg-[#102f3a] text-[#d8ded3] pt-16 pb-8 border-t border-[#123743]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-purple-900/60">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#123743]/60">
           
           {/* Brand Column (Col span 4) */}
           <div className="lg:col-span-4 space-y-5">
             {/* Logo on white pill card so Reference 2 logo renders flawlessly */}
-            <div className="inline-block bg-white px-4 py-2 rounded-2xl shadow-lg border border-purple-200">
+            <div className="inline-block bg-white px-4 py-2 rounded-2xl shadow-lg border border-[#d8ded3]">
               <div className="relative h-12 w-48">
                 <Image
                   src={assetPath("/images/luxewash-logo.jpg")}
@@ -48,35 +48,35 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-purple-300/80 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-[#b7c6bc]/80 leading-relaxed max-w-sm">
               LUXE WASH is the gold standard in premium garment care. From everyday organic wash & fold to heirloom gown restoration, our certified specialists ensure your clothes look flawless, feel soft, and last longer.
             </p>
 
             <div className="flex items-center gap-2 pt-2">
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-purple-950 border border-purple-800 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-purple-950 transition-all"
+                className="w-9 h-9 rounded-full bg-[#102f3a] border border-[#1c4a55] flex items-center justify-center text-[#c6b384] hover:bg-[#b49a68] hover:text-[#102f3a] transition-all"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-purple-950 border border-purple-800 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-purple-950 transition-all"
+                className="w-9 h-9 rounded-full bg-[#102f3a] border border-[#1c4a55] flex items-center justify-center text-[#c6b384] hover:bg-[#b49a68] hover:text-[#102f3a] transition-all"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-purple-950 border border-purple-800 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-purple-950 transition-all"
+                className="w-9 h-9 rounded-full bg-[#102f3a] border border-[#1c4a55] flex items-center justify-center text-[#c6b384] hover:bg-[#b49a68] hover:text-[#102f3a] transition-all"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
                 href="#"
-                className="w-9 h-9 rounded-full bg-purple-950 border border-purple-800 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-purple-950 transition-all"
+                className="w-9 h-9 rounded-full bg-[#102f3a] border border-[#1c4a55] flex items-center justify-center text-[#c6b384] hover:bg-[#b49a68] hover:text-[#102f3a] transition-all"
                 aria-label="Twitter"
               >
                 <TwitterIcon className="w-4 h-4" />
@@ -86,37 +86,37 @@ export default function Footer() {
 
           {/* Quick Links Column (Col span 2) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-wider text-amber-400">
+            <h4 className="text-sm font-black uppercase tracking-wider text-[#b49a68]">
               Quick Links
             </h4>
-            <ul className="space-y-2.5 text-xs text-purple-300">
+            <ul className="space-y-2.5 text-xs text-[#b7c6bc]">
               <li>
-                <Link href="#hero" className="hover:text-amber-300 transition-colors">
+                <Link href="#hero" className="hover:text-[#c6b384] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#who-we-are" className="hover:text-amber-300 transition-colors">
+                <Link href="#who-we-are" className="hover:text-[#c6b384] transition-colors">
                   Who We Are
                 </Link>
               </li>
               <li>
-                <Link href="#how-it-works" className="hover:text-amber-300 transition-colors">
+                <Link href="#how-it-works" className="hover:text-[#c6b384] transition-colors">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Our Services
                 </Link>
               </li>
               <li>
-                <Link href="#testimonials" className="hover:text-amber-300 transition-colors">
+                <Link href="#testimonials" className="hover:text-[#c6b384] transition-colors">
                   Client Reviews
                 </Link>
               </li>
               <li>
-                <Link href="#faq" className="hover:text-amber-300 transition-colors">
+                <Link href="#faq" className="hover:text-[#c6b384] transition-colors">
                   FAQ & Policies
                 </Link>
               </li>
@@ -125,37 +125,37 @@ export default function Footer() {
 
           {/* Services Column (Col span 3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-wider text-amber-400">
+            <h4 className="text-sm font-black uppercase tracking-wider text-[#b49a68]">
               Our Services
             </h4>
-            <ul className="space-y-2.5 text-xs text-purple-300">
+            <ul className="space-y-2.5 text-xs text-[#b7c6bc]">
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Artisanal Wash & Fold
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Executive Dry Cleaning
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Italian Steam Pressing
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Curtains & Bedding Sanitization
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Wedding Gown Preservation
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-amber-300 transition-colors">
+                <Link href="#services" className="hover:text-[#c6b384] transition-colors">
                   Leather, Suede & Shoe Spa
                 </Link>
               </li>
@@ -164,27 +164,27 @@ export default function Footer() {
 
           {/* Contact & Newsletter Column (Col span 3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-black uppercase tracking-wider text-amber-400">
+            <h4 className="text-sm font-black uppercase tracking-wider text-[#b49a68]">
               Contact Concierge
             </h4>
 
-            <div className="space-y-3 text-xs text-purple-300">
+            <div className="space-y-3 text-xs text-[#b7c6bc]">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#b49a68] flex-shrink-0 mt-0.5" />
                 <span>450 Prestige Boulevard, Luxury Suite 100, City Center</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <a href="tel:+18005893927" className="hover:text-amber-300 font-bold">
+                <Phone className="w-4 h-4 text-[#b49a68] flex-shrink-0" />
+                <a href="tel:+18005893927" className="hover:text-[#c6b384] font-bold">
                   +1 (800) 589-3927 (24/7 Hotline)
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <Mail className="w-4 h-4 text-[#b49a68] flex-shrink-0" />
                 <span>concierge@luxewash.com</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <Clock className="w-4 h-4 text-[#b49a68] flex-shrink-0" />
                 <span>Mon – Sat: 7:30 AM – 9:00 PM</span>
               </div>
             </div>
@@ -195,8 +195,8 @@ export default function Footer() {
                 Subscribe for Laundry Tips & Promo Codes:
               </div>
               {subscribed ? (
-                <div className="text-xs text-amber-300 flex items-center gap-1.5 p-2 rounded-xl bg-purple-900/60 border border-purple-700">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="text-xs text-[#c6b384] flex items-center gap-1.5 p-2 rounded-xl bg-[#123743]/60 border border-[#285c65]">
+                  <CheckCircle className="w-3.5 h-3.5 text-[#b49a68]" />
                   <span>Subscribed! Check your inbox for $10 voucher.</span>
                 </div>
               ) : (
@@ -207,11 +207,11 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email address..."
-                    className="w-full px-3 py-2 rounded-xl bg-[#1b062b] border border-purple-800 text-xs text-white placeholder-purple-400 focus:outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-[#102f3a] border border-[#1c4a55] text-xs text-white placeholder-[#6b9691] focus:outline-none focus:border-[#b49a68]"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 text-purple-950 hover:from-amber-300 hover:to-amber-500 font-bold transition-colors flex-shrink-0"
+                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#b49a68] to-[#b49a68] text-[#102f3a] hover:from-[#c6b384] hover:to-[#aa9161] font-bold transition-colors flex-shrink-0"
                     aria-label="Subscribe"
                   >
                     <Send className="w-3.5 h-3.5" />
@@ -225,16 +225,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-purple-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b9691]">
           <div>
             © 2026 <strong>LUXE WASH</strong>. All Rights Reserved. Master Fabric & Couture Care.
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-amber-300">Privacy Policy</a>
+            <a href="#" className="hover:text-[#c6b384]">Privacy Policy</a>
             <span>•</span>
-            <a href="#" className="hover:text-amber-300">Terms of Service</a>
+            <a href="#" className="hover:text-[#c6b384]">Terms of Service</a>
             <span>•</span>
-            <a href="#" className="hover:text-amber-300">Re-Wash Guarantee</a>
+            <a href="#" className="hover:text-[#c6b384]">Re-Wash Guarantee</a>
           </div>
         </div>
 

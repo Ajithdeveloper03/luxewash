@@ -51,7 +51,7 @@ export default function WhoWeAre({ onOpenBooking }: WhoWeAreProps) {
           <div className="lg:col-span-6 lg:pl-6">
             
             {/* Tagline */}
-            <div className="text-amber-500 font-black text-xs uppercase tracking-widest mb-3">
+            <div className="text-[#aa9161] font-black text-xs uppercase tracking-widest mb-3">
               WHO WE ARE
             </div>
 
@@ -72,7 +72,7 @@ export default function WhoWeAre({ onOpenBooking }: WhoWeAreProps) {
               {/* Feature 1 */}
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-5 h-5 rounded-md bg-amber-400 text-purple-950 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <div className="w-5 h-5 rounded-md bg-[#b49a68] text-[#102f3a] flex items-center justify-center flex-shrink-0 shadow-sm">
                     <Check className="w-3.5 h-3.5 stroke-[3.5]" />
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900">
@@ -87,7 +87,7 @@ export default function WhoWeAre({ onOpenBooking }: WhoWeAreProps) {
               {/* Feature 2 */}
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-5 h-5 rounded-md bg-amber-400 text-purple-950 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <div className="w-5 h-5 rounded-md bg-[#b49a68] text-[#102f3a] flex items-center justify-center flex-shrink-0 shadow-sm">
                     <Check className="w-3.5 h-3.5 stroke-[3.5]" />
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900">
@@ -105,7 +105,7 @@ export default function WhoWeAre({ onOpenBooking }: WhoWeAreProps) {
             <div>
               <button
                 onClick={onOpenBooking}
-                className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-500 text-purple-950 font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-400/25 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#b49a68] via-[#b49a68] to-[#aa9161] hover:from-[#c6b384] hover:to-[#aa9161] text-[#102f3a] font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#b49a68]/25 transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 More About Us
               </button>

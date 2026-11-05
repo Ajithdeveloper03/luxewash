@@ -159,18 +159,18 @@ export default function OurServices({
       : services.filter((s) => s.category === activeFilter);
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#faf7fd] relative">
+    <section id="services" className="py-20 lg:py-28 bg-[#f5f3ed] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-900 text-xs font-black uppercase tracking-widest mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e9e8df] text-[#123743] text-xs font-black uppercase tracking-widest mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#9d8454]" />
             <span>OUR SERVICES</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Tailored Garment Care For Every{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-800 to-amber-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1c4a55] to-[#9d8454]">
               Fabric In Your Wardrobe
             </span>
           </h2>
@@ -186,8 +186,8 @@ export default function OurServices({
                 onClick={() => setActiveFilter(cat.id)}
                 className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   activeFilter === cat.id
-                    ? "bg-purple-900 text-amber-300 shadow-md shadow-purple-950/20 scale-105"
-                    : "bg-white text-slate-600 hover:text-purple-900 hover:bg-purple-50 border border-purple-100"
+                    ? "bg-[#123743] text-[#c6b384] shadow-md shadow-[#102f3a]/20 scale-105"
+                    : "bg-white text-slate-600 hover:text-[#123743] hover:bg-[#f5f3ed] border border-[#e9e8df]"
                 }`}
               >
                 {cat.label}
@@ -203,13 +203,13 @@ export default function OurServices({
               key={service.id}
               className={`relative rounded-3xl bg-white border transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5 ${
                 service.popular
-                  ? "border-amber-400 shadow-xl shadow-purple-950/10 ring-2 ring-amber-400/30"
-                  : "border-purple-100 shadow-md hover:shadow-xl hover:border-purple-300"
+                  ? "border-[#b49a68] shadow-xl shadow-[#102f3a]/10 ring-2 ring-[#b49a68]/30"
+                  : "border-[#e9e8df] shadow-md hover:shadow-xl hover:border-[#b7c6bc]"
               }`}
             >
               {/* Popular Badge */}
               {service.popular && (
-                <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-purple-950 text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
+                <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gradient-to-r from-[#b49a68] to-[#b49a68] text-[#102f3a] text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
                   <Crown className="w-3 h-3" />
                   <span>Most Popular</span>
                 </div>
@@ -218,11 +218,11 @@ export default function OurServices({
               <div className="p-7">
                 {/* Header info */}
                 <div className="mb-4">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-800 mb-1">
-                    <Clock className="w-3.5 h-3.5 text-amber-500" />
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1c4a55] mb-1">
+                    <Clock className="w-3.5 h-3.5 text-[#aa9161]" />
                     <span>Turnaround: {service.turnaround}</span>
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 group-hover:text-purple-900 transition-colors">
+                  <h3 className="text-xl font-black text-slate-900 group-hover:text-[#123743] transition-colors">
                     {service.name}
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 font-medium">
@@ -231,16 +231,16 @@ export default function OurServices({
                 </div>
 
                 {/* Price Display */}
-                <div className="mb-6 p-4 rounded-2xl bg-[#faf7fd] border border-purple-100/60 flex items-baseline justify-between">
+                <div className="mb-6 p-4 rounded-2xl bg-[#f5f3ed] border border-[#e9e8df]/60 flex items-baseline justify-between">
                   <div>
                     <span className="text-[11px] text-slate-500 uppercase font-semibold block">Starting at</span>
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-black text-purple-950">{service.price}</span>
+                      <span className="text-3xl font-black text-[#102f3a]">{service.price}</span>
                       <span className="text-xs font-semibold text-slate-600">/{service.unit}</span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                    <span className="inline-block px-2.5 py-1 rounded-full bg-[#f5f1e8] text-[#1c4a55] text-[10px] font-bold">
                       Free Pickup & Delivery
                     </span>
                   </div>
@@ -255,7 +255,7 @@ export default function OurServices({
                 <div className="space-y-2 mb-6">
                   {service.features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                      <div className="w-4 h-4 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-4 h-4 rounded-full bg-[#e9e8df] text-[#1c4a55] flex items-center justify-center flex-shrink-0 mt-0.5">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </div>
                       <span>{feat}</span>
@@ -270,8 +270,8 @@ export default function OurServices({
                   onClick={() => onSelectService(service.name)}
                   className={`w-full py-3.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 ${
                     service.popular
-                      ? "bg-gradient-to-r from-purple-900 to-[#32083d] hover:from-purple-800 hover:to-amber-600 text-white shadow-md shadow-purple-950/20"
-                      : "bg-purple-50 hover:bg-purple-900 text-purple-900 hover:text-white"
+                      ? "bg-gradient-to-r from-[#123743] to-[#123743] hover:from-[#1c4a55] hover:to-[#9d8454] text-white shadow-md shadow-[#102f3a]/20"
+                      : "bg-[#f5f3ed] hover:bg-[#123743] text-[#123743] hover:text-white"
                   }`}
                 >
                   <span>Book {service.name}</span>
@@ -284,7 +284,7 @@ export default function OurServices({
         </div>
 
         {/* Quick Price Calculator Banner Trigger */}
-        <div className="p-8 rounded-3xl bg-white border-2 border-dashed border-purple-200 text-center flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+        <div className="p-8 rounded-3xl bg-white border-2 border-dashed border-[#d8ded3] text-center flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="text-left">
             <h4 className="text-lg font-bold text-slate-900">
               Want to see an instant laundry estimate?
@@ -296,9 +296,9 @@ export default function OurServices({
 
           <button
             onClick={onOpenCalculator}
-            className="px-6 py-3 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+            className="px-6 py-3 rounded-full bg-[#e9e8df] hover:bg-[#d8ded3] text-[#123743] text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <Sparkles className="w-3.5 h-3.5 text-[#9d8454]" />
             <span>Launch Price Calculator</span>
           </button>
         </div>
