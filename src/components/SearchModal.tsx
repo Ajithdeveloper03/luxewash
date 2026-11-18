@@ -41,7 +41,7 @@ export default function SearchModal({
         
         {/* Search Input Bar */}
         <div className="p-4 border-b border-[#e9e8df] flex items-center gap-3">
-          <Search className="w-5 h-5 text-[#285c65] flex-shrink-0" />
+          <Search className="w-5 h-5 text-[#6e5685] flex-shrink-0" />
           <input
             type="text"
             autoFocus
@@ -75,21 +75,21 @@ export default function SearchModal({
                     onSelectService(item.name);
                   }
                 }}
-                className="flex items-center justify-between p-3 rounded-xl hover:bg-[#f5f3ed] text-xs font-semibold text-slate-800 transition-colors group"
+                className="flex items-center justify-between p-3 rounded-xl hover:bg-[#f7f3fb] text-xs font-semibold text-slate-800 transition-colors group"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#356b71] bg-[#e9e8df] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#80669a] bg-[#e9e8df] px-2 py-0.5 rounded-full">
                     {item.category}
                   </span>
-                  <span className="group-hover:text-[#123743]">{item.name}</span>
+                  <span className="group-hover:text-[#5d3a7a]">{item.name}</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[#6b9691] group-hover:text-[#123743] group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#80669a] group-hover:text-[#5d3a7a] group-hover:translate-x-0.5 transition-transform" />
               </a>
             ))
           )}
         </div>
 
-        <div className="p-3 bg-[#f5f3ed] text-center text-[11px] text-[#285c65]">
+        <div className="p-3 bg-[#f7f3fb] text-center text-[11px] text-[#6e5685]">
           Press ESC or click outside to dismiss
         </div>
 

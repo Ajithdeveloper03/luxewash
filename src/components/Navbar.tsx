@@ -15,7 +15,7 @@ export default function Navbar({ onOpenPlanCare }: NavbarProps) {
         <Link href="#facility" className="relative z-10 shrink-0" aria-label="Luxewash home">
           <Image src={assetPath("/images/logo-2.png")} alt="Luxewash" width={210} height={68} className="h-12 w-auto object-contain object-left sm:h-16" priority />
         </Link>
-        <nav className="hidden items-center gap-10 text-base font-semibold text-[#102f3a] xl:flex [&>a]:transition-colors [&>a:hover]:text-[#8c7549]">
+        <nav className="hidden items-center gap-10 text-base font-semibold text-[#4b2c69] xl:flex [&>a]:transition-colors [&>a:hover]:text-[#8c68b2]">
           <Link href="#facility">Home</Link>
           <Link href="#approach">About Us</Link>
           <Link href="#hospitality">Hospitality</Link>

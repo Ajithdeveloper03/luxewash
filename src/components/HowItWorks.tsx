@@ -83,7 +83,7 @@ export default function HowItWorks({ onOpenBooking }: HowItWorksProps) {
           <div className="lg:col-span-7 lg:pl-4">
             
             {/* Tagline */}
-            <div className="text-[#aa9161] font-black text-xs uppercase tracking-widest mb-3">
+            <div className="text-[#9272b2] font-black text-xs uppercase tracking-widest mb-3">
               HOW IT WORKS
             </div>
 
@@ -101,7 +101,7 @@ export default function HowItWorks({ onOpenBooking }: HowItWorksProps) {
             <div className="relative space-y-7">
               
               {/* Dotted Vertical Connector Line running behind icons (Exact Ref) */}
-              <div className="absolute top-6 bottom-6 left-[21px] w-[2px] border-l-2 border-dashed border-[#b49a68] z-0" />
+              <div className="absolute top-6 bottom-6 left-[21px] w-[2px] border-l-2 border-dashed border-[#a98ac7] z-0" />
 
               {steps.map((step, idx) => {
                 const isHovered = activeHover === idx;
@@ -118,8 +118,8 @@ export default function HowItWorks({ onOpenBooking }: HowItWorksProps) {
                     <div
                       className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 shadow-md ${
                         isHovered
-                          ? "bg-gradient-to-tr from-[#b49a68] to-[#c6b384] text-[#102f3a] scale-110 shadow-[#b49a68]/40 ring-4 ring-[#c6b384]/30"
-                          : "bg-[#b49a68] text-[#102f3a] group-hover:scale-105"
+                          ? "bg-gradient-to-tr from-[#a98ac7] to-[#c3addb] text-[#4b2c69] scale-110 shadow-[#a98ac7]/40 ring-4 ring-[#c3addb]/30"
+                          : "bg-[#a98ac7] text-[#4b2c69] group-hover:scale-105"
                       }`}
                     >
                       {step.icon}
@@ -127,7 +127,7 @@ export default function HowItWorks({ onOpenBooking }: HowItWorksProps) {
 
                     {/* Content */}
                     <div className="pt-0.5">
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 mb-1.5 group-hover:text-[#123743] transition-colors">
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 mb-1.5 group-hover:text-[#5d3a7a] transition-colors">
                         {step.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal max-w-xl">

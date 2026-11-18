@@ -63,14 +63,14 @@ export default function PriceCalculatorModal({
       <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-[#e9e8df] overflow-hidden max-h-[90vh] flex flex-col">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#102f3a] via-[#123743] to-[#123743] text-white p-6 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#4b2c69] via-[#5d3a7a] to-[#5d3a7a] text-white p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#b49a68] to-[#c6b384] text-[#102f3a] flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#a98ac7] to-[#c3addb] text-[#4b2c69] flex items-center justify-center font-bold">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-black text-white">Interactive Price Estimator</h3>
-              <p className="text-xs text-[#c6b384]">Transparent pricing • 20% First Order Promo Automatically Applied</p>
+              <p className="text-xs text-[#c3addb]">Transparent pricing • 20% First Order Promo Automatically Applied</p>
             </div>
           </div>
 
@@ -93,12 +93,12 @@ export default function PriceCalculatorModal({
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#f5f3ed] hover:bg-[#f5f3ed]/50 border border-[#e9e8df]/80 transition-colors"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-[#f7f3fb] hover:bg-[#f7f3fb]/50 border border-[#e9e8df]/80 transition-colors"
                 >
                   <div className="pr-2">
                     <div className="flex items-baseline gap-2">
                       <span className="text-sm font-bold text-slate-900">{item.name}</span>
-                      <span className="text-[11px] font-semibold text-[#1c4a55]">
+                      <span className="text-[11px] font-semibold text-[#39204f]">
                         ${item.rate.toFixed(2)} / {item.unit}
                       </span>
                     </div>
@@ -107,20 +107,20 @@ export default function PriceCalculatorModal({
 
                   {/* Quantity Controls */}
                   <div className="flex items-center gap-3 flex-shrink-0">
-                    <div className="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-[#d8ded3] shadow-sm">
+                    <div className="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-[#d9c9e8] shadow-sm">
                       <button
                         onClick={() => updateCount(item.id, -1)}
                         disabled={qty <= 0}
-                        className="w-6 h-6 rounded-lg bg-[#e9e8df] disabled:opacity-30 hover:bg-[#d8ded3] text-[#123743] flex items-center justify-center"
+                        className="w-6 h-6 rounded-lg bg-[#e9e8df] disabled:opacity-30 hover:bg-[#d9c9e8] text-[#5d3a7a] flex items-center justify-center"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="w-7 text-center font-bold text-sm font-mono text-[#102f3a]">
+                      <span className="w-7 text-center font-bold text-sm font-mono text-[#4b2c69]">
                         {qty}
                       </span>
                       <button
                         onClick={() => updateCount(item.id, 1)}
-                        className="w-6 h-6 rounded-lg bg-[#123743] hover:bg-[#1c4a55] text-[#c6b384] flex items-center justify-center"
+                        className="w-6 h-6 rounded-lg bg-[#5d3a7a] hover:bg-[#39204f] text-[#c3addb] flex items-center justify-center"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -137,24 +137,24 @@ export default function PriceCalculatorModal({
         </div>
 
         {/* Calculation Summary Footer */}
-        <div className="p-6 bg-[#f5f3ed] border-t border-[#e9e8df] space-y-3">
+        <div className="p-6 bg-[#f7f3fb] border-t border-[#e9e8df] space-y-3">
           <div className="flex justify-between text-xs text-slate-600">
             <span>Standard Subtotal:</span>
             <span className="font-mono font-semibold">${rawSubtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-xs text-[#8c7549] font-semibold">
+          <div className="flex justify-between text-xs text-[#8c68b2] font-semibold">
             <span>First-Order Promo (20% Off):</span>
             <span className="font-mono">-${discount.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-base font-black text-[#102f3a] pt-2 border-t border-[#d8ded3]">
+          <div className="flex justify-between text-base font-black text-[#4b2c69] pt-2 border-t border-[#d9c9e8]">
             <span>Estimated Total:</span>
-            <span className="text-xl text-[#123743] font-mono font-black">${finalTotal.toFixed(2)}</span>
+            <span className="text-xl text-[#5d3a7a] font-mono font-black">${finalTotal.toFixed(2)}</span>
           </div>
 
           <div className="flex gap-3 pt-2">
             <button
               onClick={onClose}
-              className="w-1/3 py-3 rounded-full border border-[#d8ded3] text-xs font-bold text-slate-600 hover:bg-white transition-colors"
+              className="w-1/3 py-3 rounded-full border border-[#d9c9e8] text-xs font-bold text-slate-600 hover:bg-white transition-colors"
             >
               Cancel
             </button>

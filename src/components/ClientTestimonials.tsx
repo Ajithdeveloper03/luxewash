@@ -37,14 +37,14 @@ export default function ClientTestimonials() {
   ];
 
   return (
-    <section id="testimonials" className="w-full overflow-hidden border-b border-[#1c4a55] bg-[#102f3a] py-10 sm:py-14">
+    <section id="testimonials" className="w-full overflow-hidden border-b border-[#39204f] bg-[#4b2c69] py-10 sm:py-14">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
         
         {/* Header */}
         <div className="max-w-2xl mb-6 sm:mb-8">
           <div className="flex items-center gap-2 mb-3">
-            <span className="h-[1.5px] w-5 bg-[#c6b384]" />
-            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#c6b384]">
+            <span className="h-[1.5px] w-5 bg-[#c3addb]" />
+            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#c3addb]">
               TESTED IN HOSPITALITY
             </span>
           </div>
@@ -52,7 +52,7 @@ export default function ClientTestimonials() {
           <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-white font-medium tracking-tight">
             Trusted by the city&apos;s leading establishments
           </h2>
-          <p className="mt-3 text-sm text-[#ddd0b0]/70">Real results from teams that cannot compromise on presentation.</p>
+          <p className="mt-3 text-sm text-[#e8ddf2]/70">Real results from teams that cannot compromise on presentation.</p>
         </div>
 
         <div className="testimonial-marquee">
@@ -64,14 +64,14 @@ export default function ClientTestimonials() {
             >
               <div className="mb-1 flex items-center gap-1" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, starIndex) => (
-                  <Star key={starIndex} className="h-3.5 w-3.5 fill-[#c6b384] text-[#c6b384]" aria-hidden="true" />
+                  <Star key={starIndex} className="h-3.5 w-3.5 fill-[#f4c84a] text-[#f4c84a]" aria-hidden="true" />
                 ))}
               </div>
               <div>
-                <span className="font-serif text-4xl leading-none text-[#c6b384] select-none block mb-2">
+                <span className="font-serif text-4xl leading-none text-[#c3addb] select-none block mb-2">
                   “
                 </span>
-                <p className="font-serif text-[16px] leading-[1.45] text-[#f5f3ed] italic font-normal">
+                <p className="font-serif text-[16px] leading-[1.45] text-[#f7f3fb] italic font-normal">
                   {t.quote}
                 </p>
               </div>
@@ -88,10 +88,10 @@ export default function ClientTestimonials() {
                   <div className="truncate font-sans text-[13px] font-semibold text-white">
                     {t.author}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-[#c6b384]">
+                  <div className="mt-0.5 text-[11px] font-medium text-[#c3addb]">
                     {t.role}
                   </div>
-                  <div className="truncate text-[11px] text-[#ddd0b0]/60">
+                  <div className="truncate text-[11px] text-[#e8ddf2]/60">
                     {t.property}
                   </div>
                 </div>

@@ -41,20 +41,20 @@ export default function Header({
   ];
 
   return (
-    <header className="relative z-50 w-full bg-[#102f3a] text-white">
+    <header className="relative z-50 w-full bg-[#4b2c69] text-white">
       {/* 1. TOP BAR (Exact Reference 1 Layout) */}
-      <div className="border-b border-[#123743]/30 text-xs py-2 px-4 sm:px-8 bg-[#102f3a]">
+      <div className="border-b border-[#5d3a7a]/30 text-xs py-2 px-4 sm:px-8 bg-[#4b2c69]">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           
           {/* Left: email || hours */}
-          <div className="flex flex-wrap items-center gap-3 text-[#d8ded3]/90 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-1.5 hover:text-[#c6b384] transition-colors">
-              <Mail className="w-3.5 h-3.5 text-[#b49a68]" />
+          <div className="flex flex-wrap items-center gap-3 text-[#d9c9e8]/90 text-[11px] sm:text-xs">
+            <div className="flex items-center gap-1.5 hover:text-[#c3addb] transition-colors">
+              <Mail className="w-3.5 h-3.5 text-[#a98ac7]" />
               <span>info@luxewash.com</span>
             </div>
-            <span className="text-[#356b71] font-bold hidden sm:inline">||</span>
+            <span className="text-[#80669a] font-bold hidden sm:inline">||</span>
             <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#b49a68]" />
+              <Clock className="w-3.5 h-3.5 text-[#a98ac7]" />
               <span>Tuesday - Saturday 8:00 Am - 5:00 Pm</span>
             </div>
           </div>
@@ -63,33 +63,33 @@ export default function Header({
           <div className="flex items-center gap-4">
             <button
               onClick={onOpenCalculator}
-              className="text-[11px] font-semibold text-[#c6b384] hover:text-white bg-[#123743]/80 px-2.5 py-0.5 rounded-full border border-[#b49a68]/40 transition-colors flex items-center gap-1"
+              className="text-[11px] font-semibold text-[#c3addb] hover:text-white bg-[#5d3a7a]/80 px-2.5 py-0.5 rounded-full border border-[#a98ac7]/40 transition-colors flex items-center gap-1"
             >
-              <Sparkles className="w-3 h-3 text-[#b49a68]" />
+              <Sparkles className="w-3 h-3 text-[#a98ac7]" />
               <span>Price Calculator</span>
             </button>
 
-            <span className="text-[#285c65] hidden sm:inline">|</span>
+            <span className="text-[#6e5685] hidden sm:inline">|</span>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-[#d8ded3] font-medium">Follow Us On :</span>
+              <span className="text-[11px] text-[#d9c9e8] font-medium">Follow Us On :</span>
               <a
                 href="#"
-                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#1c4a55] to-[#aa9161] hover:from-[#b49a68] hover:to-[#aa9161] text-[#102f3a] flex items-center justify-center transition-all"
+                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#39204f] to-[#9272b2] hover:from-[#a98ac7] hover:to-[#9272b2] text-[#4b2c69] flex items-center justify-center transition-all"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-2.5 h-2.5 text-white" />
               </a>
               <a
                 href="#"
-                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#1c4a55] to-[#aa9161] hover:from-[#b49a68] hover:to-[#aa9161] text-[#102f3a] flex items-center justify-center transition-all"
+                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#39204f] to-[#9272b2] hover:from-[#a98ac7] hover:to-[#9272b2] text-[#4b2c69] flex items-center justify-center transition-all"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-2.5 h-2.5 text-white" />
               </a>
               <a
                 href="#"
-                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#1c4a55] to-[#aa9161] hover:from-[#b49a68] hover:to-[#aa9161] text-[#102f3a] flex items-center justify-center transition-all"
+                className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#39204f] to-[#9272b2] hover:from-[#a98ac7] hover:to-[#9272b2] text-[#4b2c69] flex items-center justify-center transition-all"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-2.5 h-2.5 text-white" />
@@ -101,7 +101,7 @@ export default function Header({
       </div>
 
       {/* 2. MAIN NAVBAR (Matching Reference 1 Geometry: Logo box on left + White nav bar + Helpline right) */}
-      <div className="relative border-b border-[#102f3a]">
+      <div className="relative border-b border-[#4b2c69]">
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
           
           {/* LEFT: Logo Angled Box */}
@@ -133,8 +133,8 @@ export default function Header({
                   href={link.href}
                   className={`transition-colors py-1 ${
                     idx === 0
-                      ? "text-[#123743] font-extrabold border-b-2 border-[#aa9161]"
-                      : "hover:text-[#1c4a55]"
+                      ? "text-[#5d3a7a] font-extrabold border-b-2 border-[#9272b2]"
+                      : "hover:text-[#39204f]"
                   }`}
                 >
                   {link.name}
@@ -145,7 +145,7 @@ export default function Header({
             {/* Search Icon */}
             <button
               onClick={onOpenSearch}
-              className="ml-3 xl:ml-5 p-1 text-slate-700 hover:text-[#123743] transition-colors"
+              className="ml-3 xl:ml-5 p-1 text-slate-700 hover:text-[#5d3a7a] transition-colors"
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
@@ -154,7 +154,7 @@ export default function Header({
             {/* Circular Phone Icon Button (Exact Ref 1) */}
             <a
               href="tel:+18005893927"
-              className="ml-2 w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-gradient-to-tr from-[#123743] to-[#aa9161] hover:from-[#b49a68] hover:to-[#aa9161] text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md flex-shrink-0"
+              className="ml-2 w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-gradient-to-tr from-[#5d3a7a] to-[#9272b2] hover:from-[#a98ac7] hover:to-[#9272b2] text-white flex items-center justify-center hover:scale-105 transition-transform shadow-md flex-shrink-0"
               aria-label="Call helpline"
             >
               <Phone className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export default function Header({
               </div>
               <a
                 href="tel:+18005893927"
-                className="text-white hover:text-[#c6b384] font-black text-xs xl:text-sm tracking-tight transition-colors"
+                className="text-white hover:text-[#c3addb] font-black text-xs xl:text-sm tracking-tight transition-colors"
               >
                 +1 (800) 589-3927
               </a>
@@ -177,7 +177,7 @@ export default function Header({
 
             <button
               onClick={onOpenBooking}
-              className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#b49a68] to-[#b49a68] hover:from-[#c6b384] hover:to-[#aa9161] text-[#102f3a] font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all whitespace-nowrap"
+              className="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#a98ac7] to-[#a98ac7] hover:from-[#c3addb] hover:to-[#9272b2] text-[#4b2c69] font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Book Pickup</span>
@@ -186,7 +186,7 @@ export default function Header({
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-9 h-9 rounded-full bg-[#123743]/60 text-white flex items-center justify-center"
+              className="lg:hidden w-9 h-9 rounded-full bg-[#5d3a7a]/60 text-white flex items-center justify-center"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -197,28 +197,28 @@ export default function Header({
 
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#102f3a] border-t border-[#1c4a55] p-4 text-white space-y-2">
+          <div className="lg:hidden bg-[#4b2c69] border-t border-[#39204f] p-4 text-white space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 px-3 rounded-lg hover:bg-[#123743] text-sm font-bold"
+                className="block py-2 px-3 rounded-lg hover:bg-[#5d3a7a] text-sm font-bold"
               >
                 {link.name}
               </Link>
             ))}
-            <div className="pt-3 border-t border-[#1c4a55] flex items-center justify-between">
+            <div className="pt-3 border-t border-[#39204f] flex items-center justify-between">
               <div>
                 <div className="text-[10px] text-[#b7c6bc]">Call Helpline:</div>
-                <div className="font-bold text-[#c6b384] text-sm">+1 (800) 589-3927</div>
+                <div className="font-bold text-[#c3addb] text-sm">+1 (800) 589-3927</div>
               </div>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenBooking();
                 }}
-                className="px-4 py-2 rounded-full bg-[#b49a68] text-[#102f3a] text-xs font-black uppercase"
+                className="px-4 py-2 rounded-full bg-[#a98ac7] text-[#4b2c69] text-xs font-black uppercase"
               >
                 Book Pickup
               </button>

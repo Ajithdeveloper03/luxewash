@@ -41,18 +41,18 @@ export default function FAQ() {
   );
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-[#f5f3ed] relative">
+    <section id="faq" className="py-20 lg:py-28 bg-[#f7f3fb] relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e9e8df] text-[#123743] text-xs font-black uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e9e8df] text-[#5d3a7a] text-xs font-black uppercase tracking-widest mb-3">
             <HelpCircle className="w-3.5 h-3.5 text-[#9d8454]" />
             <span>COMMON INQUIRIES</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Frequently Asked{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1c4a55] to-[#9d8454]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#39204f] to-[#9d8454]">
               Questions
             </span>
           </h2>
@@ -68,7 +68,7 @@ export default function FAQ() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions (e.g. turnaround, detergents, stains)..."
-              className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#d8ded3] text-xs sm:text-sm text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#285c65] focus:border-transparent"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#d9c9e8] text-xs sm:text-sm text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6e5685] focus:border-transparent"
             />
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function FAQ() {
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-8 text-slate-500 text-sm bg-white rounded-2xl p-6 border border-[#e9e8df]">
               No matching questions found. Call our 24/7 concierge at{" "}
-              <a href="tel:+18005893927" className="text-[#1c4a55] font-bold underline">
+              <a href="tel:+18005893927" className="text-[#39204f] font-bold underline">
                 +1 (800) 589-3927
               </a>
               !
@@ -100,14 +100,14 @@ export default function FAQ() {
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base group"
                   >
-                    <span className="group-hover:text-[#123743] transition-colors">
+                    <span className="group-hover:text-[#5d3a7a] transition-colors">
                       {faq.q}
                     </span>
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-transform ${
                         isOpen
-                          ? "bg-[#123743] text-[#c6b384] rotate-180"
-                          : "bg-[#e9e8df] text-[#1c4a55]"
+                          ? "bg-[#5d3a7a] text-[#c3addb] rotate-180"
+                          : "bg-[#e9e8df] text-[#39204f]"
                       }`}
                     >
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -115,7 +115,7 @@ export default function FAQ() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-[#f5f3ed] pt-4 animate-in fade-in duration-200">
+                    <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-[#f7f3fb] pt-4 animate-in fade-in duration-200">
                       {faq.a}
                     </div>
                   )}
@@ -126,14 +126,14 @@ export default function FAQ() {
         </div>
 
         {/* Need Help Prompt */}
-        <div className="mt-12 text-center p-6 rounded-2xl bg-[#f5f3ed] border border-[#e9e8df] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 text-center p-6 rounded-2xl bg-[#f7f3fb] border border-[#e9e8df] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-left">
-            <h4 className="text-sm font-bold text-[#102f3a]">Still have a unique question?</h4>
-            <p className="text-xs text-[#285c65]">Our master fabric care team is on standby 7 days a week.</p>
+            <h4 className="text-sm font-bold text-[#4b2c69]">Still have a unique question?</h4>
+            <p className="text-xs text-[#6e5685]">Our master fabric care team is on standby 7 days a week.</p>
           </div>
           <a
             href="tel:+18005893927"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#123743] text-[#c6b384] hover:bg-[#1c4a55] text-xs font-bold transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5d3a7a] text-[#c3addb] hover:bg-[#39204f] text-xs font-bold transition-all"
           >
             <PhoneCall className="w-3.5 h-3.5" />
             <span>Call Concierge Line</span>

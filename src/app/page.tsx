@@ -16,7 +16,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import CursorFoam from "@/components/CursorFoam";
 
 export default function Home() {
-  const [selectedIndustry, setSelectedIndustry] = useState("Other Business");
+  const [selectedIndustry, setSelectedIndustry] = useState("Hotels & Resorts");
 
   const openPlanCare = (industry?: string) => {
     if (industry) setSelectedIndustry(industry);
@@ -24,7 +24,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#faf8f5] text-[#191024]">
+    <main className="min-h-screen flex flex-col bg-[#f7f3fb] text-[#2b1b38]">
       <CursorFoam />
       <Navbar onOpenPlanCare={openPlanCare} />
       <div id="facility">

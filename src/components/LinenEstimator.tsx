@@ -43,35 +43,35 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
   };
 
   return (
-    <section id="estimator" className="w-full bg-[#f5f3ed] py-10 sm:py-14 border-b border-[#dedbd1]">
+    <section id="estimator" className="w-full bg-[#f7f3fb] py-10 sm:py-14 border-b border-[#e4d9ee]">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
         
         {/* Header */}
         <div className="max-w-2xl mb-6 sm:mb-8">
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-5 h-[1.5px] bg-[#8c7549]" />
-            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#8c7549]">
+            <span className="w-5 h-[1.5px] bg-[#8c68b2]" />
+            <span className="text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-[#8c68b2]">
               COMMERCIAL VOLUME ESTIMATOR
             </span>
           </div>
 
-          <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-[#102f3a] font-medium tracking-tight mb-3">
+          <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-[#4b2c69] font-medium tracking-tight mb-3">
             Calculate your weekly textile volume
           </h2>
 
-          <p className="text-[14.5px] leading-relaxed text-[#51616a]">
+          <p className="text-[14.5px] leading-relaxed text-[#665c70]">
             Select your industry parameters below to project laundry throughput, pickup frequency, and estimated service investments.
           </p>
         </div>
 
         {/* Calculator Interactive Box */}
-        <div className="bg-white border border-[#dedbd1] shadow-sm grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden">
+        <div className="bg-white border border-[#e4d9ee] shadow-sm grid grid-cols-1 lg:grid-cols-12 rounded-sm overflow-hidden">
           
           {/* Controls Column */}
-          <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#dedbd1]">
+          <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#e4d9ee]">
             <div>
               {/* Industry Selector */}
-              <label className="block text-xs font-semibold tracking-[0.16em] uppercase text-[#1c4a55] mb-3">
+              <label className="block text-xs font-semibold tracking-[0.16em] uppercase text-[#39204f] mb-3">
                 1. Select Industry Type
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-8">
@@ -87,8 +87,8 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
                     onClick={() => setIndustry(item.id as IndustryType)}
                     className={`p-3 rounded text-center text-xs font-medium border transition-all ${
                       industry === item.id
-                        ? "bg-[#102f3a] text-white border-[#102f3a] shadow-sm"
-                        : "bg-[#f5f3ed] text-[#123743] border-[#dedbd1] hover:border-[#b7c6bc]"
+                        ? "bg-[#4b2c69] text-white border-[#4b2c69] shadow-sm"
+                        : "bg-[#f7f3fb] text-[#5d3a7a] border-[#e4d9ee] hover:border-[#b7c6bc]"
                     }`}
                   >
                     {item.name}
@@ -99,7 +99,7 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
               {/* Unit Count Slider */}
               <div className="mb-8">
                 <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs font-semibold tracking-[0.16em] uppercase text-[#1c4a55]">
+                  <label className="text-xs font-semibold tracking-[0.16em] uppercase text-[#39204f]">
                     2. Capacity Size (
                     {industry === "hotel"
                       ? "Guest Rooms"
@@ -110,7 +110,7 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
                       : "Clinic Beds"}
                     )
                   </label>
-                  <span className="font-serif text-2xl font-semibold text-[#8c7549]">
+                  <span className="font-serif text-2xl font-semibold text-[#8c68b2]">
                     {unitCount} units
                   </span>
                 </div>
@@ -121,9 +121,9 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
                   step="5"
                   value={unitCount}
                   onChange={(e) => setUnitCount(Number(e.target.value))}
-                  className="w-full h-2 bg-[#e9e8df] rounded-lg appearance-none cursor-pointer accent-[#8c7549]"
+                  className="w-full h-2 bg-[#e9e8df] rounded-lg appearance-none cursor-pointer accent-[#8c68b2]"
                 />
-                <div className="flex justify-between text-[11px] text-[#51616a] mt-1">
+                <div className="flex justify-between text-[11px] text-[#665c70] mt-1">
                   <span>10 units (Boutique)</span>
                   <span>150 units</span>
                   <span>300+ units (Enterprise)</span>
@@ -132,7 +132,7 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
 
               {/* Operating Frequency */}
               <div className="mb-6">
-                <label className="block text-xs font-semibold tracking-[0.16em] uppercase text-[#1c4a55] mb-2.5">
+                <label className="block text-xs font-semibold tracking-[0.16em] uppercase text-[#39204f] mb-2.5">
                   3. Weekly Operating Days
                 </label>
                 <div className="flex gap-2">
@@ -143,8 +143,8 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
                       onClick={() => setTurnoverDays(days)}
                       className={`flex-1 py-2 text-xs font-medium rounded border transition-colors ${
                         turnoverDays === days
-                          ? "bg-[#1c4a55] text-white border-[#1c4a55]"
-                          : "bg-white text-[#51616a] border-[#dedbd1] hover:border-[#d8ded3]"
+                          ? "bg-[#39204f] text-white border-[#39204f]"
+                          : "bg-white text-[#665c70] border-[#e4d9ee] hover:border-[#d9c9e8]"
                       }`}
                     >
                       {days} Days / Week
@@ -154,15 +154,15 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
               </div>
 
               {/* Steam Pressing Checkbox */}
-              <div className="flex items-center gap-3 pt-3 border-t border-[#f5f3ed]">
+              <div className="flex items-center gap-3 pt-3 border-t border-[#f7f3fb]">
                 <input
                   type="checkbox"
                   id="pressing"
                   checked={includesPressing}
                   onChange={(e) => setIncludesPressing(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#8c7549] focus:ring-[#356b71] border-gray-300 accent-[#8c7549]"
+                  className="w-4 h-4 rounded text-[#8c68b2] focus:ring-[#80669a] border-gray-300 accent-[#8c68b2]"
                 />
-                <label htmlFor="pressing" className="text-xs sm:text-[13px] text-[#51616a] cursor-pointer">
+                <label htmlFor="pressing" className="text-xs sm:text-[13px] text-[#665c70] cursor-pointer">
                   Include High-Temp Steam Calender Ironing &amp; Precision Folding
                 </label>
               </div>
@@ -171,9 +171,9 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
           </div>
 
           {/* Results Summary Column */}
-          <div className="lg:col-span-5 bg-[#102f3a] text-white p-6 sm:p-10 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#4b2c69] text-white p-6 sm:p-10 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-6 border-b border-[#123743]/60 mb-6">
+              <div className="flex items-center justify-between pb-6 border-b border-[#5d3a7a]/60 mb-6">
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#b7c6bc]">
                   ESTIMATED TEXTILE METRICS
                 </span>
@@ -195,16 +195,16 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
                     Recommended Pickup Cadence
                   </div>
                   <div className="text-base font-medium text-white flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#c6b384]" />
+                    <span className="w-2 h-2 rounded-full bg-[#c3addb]" />
                     <span>{result.recommendedPickup}</span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#123743]/60">
+                <div className="pt-4 border-t border-[#5d3a7a]/60">
                   <div className="text-xs text-[#b7c6bc] uppercase tracking-wider mb-1">
                     Estimated Commercial Investment
                   </div>
-                  <div className="font-serif text-4xl sm:text-5xl font-semibold text-[#f5f3ed]">
+                  <div className="font-serif text-4xl sm:text-5xl font-semibold text-[#f7f3fb]">
                     ${result.weeklyCost.toLocaleString()}{" "}
                     <span className="text-sm font-sans font-normal text-[#b7c6bc]">/ week</span>
                   </div>
@@ -215,10 +215,10 @@ export default function LinenEstimator({ onOpenPlanCareWithEstimate }: LinenEsti
               </div>
             </div>
 
-            <div className="pt-8 mt-8 border-t border-[#123743]/60">
+            <div className="pt-8 mt-8 border-t border-[#5d3a7a]/60">
               <button
                 onClick={handleApplyEstimate}
-                className="w-full flex items-center justify-center gap-2 bg-[#1c4a55] hover:bg-[#1c4a55] text-white py-3.5 px-6 rounded text-xs font-semibold uppercase tracking-wider shadow-lg transition-all"
+                className="w-full flex items-center justify-center gap-2 bg-[#39204f] hover:bg-[#39204f] text-white py-3.5 px-6 rounded text-xs font-semibold uppercase tracking-wider shadow-lg transition-all"
               >
                 <span>Plan care with this estimate</span>
                 <ArrowUpRight className="w-4 h-4" />

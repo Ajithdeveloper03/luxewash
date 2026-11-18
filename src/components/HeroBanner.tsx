@@ -17,14 +17,14 @@ export default function HeroBanner({
   return (
     <section
       id="hero"
-      className="relative bg-[#102f3a] text-white overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-stretch border-b border-[#102f3a]"
+      className="relative bg-[#4b2c69] text-white overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-stretch border-b border-[#4b2c69]"
     >
       {/* 1. Global Background: Dark Dot Grid Matrix (Matching Reference 1 exactly) */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#b49a68_1.2px,transparent_1.2px)] [background-size:22px_22px]" />
+      <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#a98ac7_1.2px,transparent_1.2px)] [background-size:22px_22px]" />
       
       {/* Ambient Lighting */}
-      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-[#285c65]/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 left-1/3 w-[350px] h-[350px] bg-[#aa9161]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-[#6e5685]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 left-1/3 w-[350px] h-[350px] bg-[#9272b2]/10 rounded-full blur-[100px] pointer-events-none" />
 
       {/* 2. Main Full-Bleed Container */}
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between">
@@ -38,28 +38,28 @@ export default function HeroBanner({
           <div className="relative pt-8 pb-10 pl-6 sm:pl-10 pr-4">
             
             {/* Top-Left Corner & Top Line with open slot for 100% SATISFACTION */}
-            <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#b49a68] rounded-tl-2xl" />
-            <div className="absolute top-0 left-8 w-10 border-t-2 border-[#b49a68]" />
+            <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#a98ac7] rounded-tl-2xl" />
+            <div className="absolute top-0 left-8 w-10 border-t-2 border-[#a98ac7]" />
             
             {/* 100% SATISFACTION Badge (Exact placement in top line gap) */}
-            <div className="absolute -top-3.5 left-20 inline-flex items-center gap-1.5 bg-[#102f3a] px-3 py-0.5 border border-[#b49a68]/60 rounded-full shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#b49a68]" />
-              <span className="text-[11px] sm:text-xs font-black tracking-widest text-[#b49a68] uppercase">
+            <div className="absolute -top-3.5 left-20 inline-flex items-center gap-1.5 bg-[#4b2c69] px-3 py-0.5 border border-[#a98ac7]/60 rounded-full shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#a98ac7]" />
+              <span className="text-[11px] sm:text-xs font-black tracking-widest text-[#a98ac7] uppercase">
                 100% SATISFACTION
               </span>
             </div>
 
             {/* Continuation of top border line */}
-            <div className="absolute top-0 left-[250px] sm:left-[270px] w-24 sm:w-44 border-t-2 border-[#b49a68]" />
+            <div className="absolute top-0 left-[250px] sm:left-[270px] w-24 sm:w-44 border-t-2 border-[#a98ac7]" />
 
             {/* Left Vertical Line */}
-            <div className="absolute top-8 bottom-8 left-0 w-0.5 bg-[#b49a68]" />
+            <div className="absolute top-8 bottom-8 left-0 w-0.5 bg-[#a98ac7]" />
 
             {/* Bottom-Left Corner & Bottom Line with small segment break (Exact Ref 1) */}
-            <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#b49a68] rounded-bl-2xl" />
-            <div className="absolute bottom-0 left-8 w-56 sm:w-72 border-b-2 border-[#b49a68]" />
+            <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#a98ac7] rounded-bl-2xl" />
+            <div className="absolute bottom-0 left-8 w-56 sm:w-72 border-b-2 border-[#a98ac7]" />
             <div className="absolute bottom-0 left-[236px] sm:left-[300px] w-4 h-0.5 bg-transparent" />
-            <div className="absolute bottom-0 left-[244px] sm:left-[308px] w-8 border-b-2 border-[#b49a68]" />
+            <div className="absolute bottom-0 left-[244px] sm:left-[308px] w-8 border-b-2 border-[#a98ac7]" />
 
             {/* ======================================================== */}
             {/* HEADLINE TEXT (Exact Match of Reference 1 Typography) */}
@@ -67,7 +67,7 @@ export default function HeroBanner({
             <h1 className="text-4xl sm:text-6xl xl:text-[68px] font-black uppercase tracking-tight text-white leading-[1.05] mb-8">
               CLEANING <br />
               SERVICES{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#b49a68] to-[#c6b384]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a98ac7] to-[#c3addb]">
                 FOR
               </span>{" "}
               <br />
@@ -80,10 +80,10 @@ export default function HeroBanner({
             <div>
               <button
                 onClick={onOpenCalculator}
-                className="group inline-flex items-center justify-between gap-5 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#1c4a55] via-[#285c65] to-[#aa9161] hover:from-[#aa9161] hover:to-[#1c4a55] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-[#102f3a]/70 border border-[#c6b384]/40 transition-all duration-300 hover:scale-105"
+                className="group inline-flex items-center justify-between gap-5 pl-7 pr-2.5 py-2.5 rounded-full bg-gradient-to-r from-[#39204f] via-[#6e5685] to-[#9272b2] hover:from-[#9272b2] hover:to-[#39204f] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-[#4b2c69]/70 border border-[#c3addb]/40 transition-all duration-300 hover:scale-105"
               >
                 <span>GET PRICING</span>
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#102f3a] flex items-center justify-center text-[#c6b384] group-hover:bg-white group-hover:text-[#102f3a] transition-colors shadow-inner">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4b2c69] flex items-center justify-center text-[#c3addb] group-hover:bg-white group-hover:text-[#4b2c69] transition-colors shadow-inner">
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </button>
@@ -92,13 +92,13 @@ export default function HeroBanner({
           </div>
 
           {/* Floating Glossy Water Bubbles (Exact Ref 1) */}
-          <div className="absolute -bottom-4 left-1/3 w-12 h-12 rounded-full bg-gradient-to-tr from-[#6b9691]/20 to-[#c6b384]/30 border border-white/30 backdrop-blur-sm pointer-events-none animate-pulse" />
-          <div className="absolute bottom-6 left-1/4 w-8 h-8 rounded-full bg-[#6b9691]/25 border border-[#b7c6bc]/40 pointer-events-none" />
-          <div className="absolute top-1/2 left-2 w-5 h-5 rounded-full bg-[#b49a68]/20 border border-[#c6b384]/30 pointer-events-none" />
+          <div className="absolute -bottom-4 left-1/3 w-12 h-12 rounded-full bg-gradient-to-tr from-[#80669a]/20 to-[#c3addb]/30 border border-white/30 backdrop-blur-sm pointer-events-none animate-pulse" />
+          <div className="absolute bottom-6 left-1/4 w-8 h-8 rounded-full bg-[#80669a]/25 border border-[#b7c6bc]/40 pointer-events-none" />
+          <div className="absolute top-1/2 left-2 w-5 h-5 rounded-full bg-[#a98ac7]/20 border border-[#c3addb]/30 pointer-events-none" />
 
           {/* 8-Spoke Rotating Wheel / Sunburst Motif (Exact Ref 1) */}
           <div className="hidden lg:block absolute top-12 right-8 w-11 h-11 pointer-events-none opacity-85 animate-spin" style={{ animationDuration: "18s" }}>
-            <svg viewBox="0 0 100 100" className="w-full h-full text-[#b49a68] fill-current">
+            <svg viewBox="0 0 100 100" className="w-full h-full text-[#a98ac7] fill-current">
               <circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" strokeWidth="6" />
               {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
                 <rect
@@ -125,7 +125,7 @@ export default function HeroBanner({
           <div className="absolute inset-y-0 -left-12 lg:-left-16 w-28 pointer-events-none z-20 hidden sm:block">
             {/* Outer Gold Sharp Stroke */}
             <div
-              className="absolute inset-y-0 left-0 w-3 bg-gradient-to-b from-[#b49a68] via-[#c6b384] to-[#aa9161] shadow-[0_0_15px_#b49a68]"
+              className="absolute inset-y-0 left-0 w-3 bg-gradient-to-b from-[#a98ac7] via-[#c3addb] to-[#9272b2] shadow-[0_0_15px_#a98ac7]"
               style={{
                 clipPath: "polygon(100% 0, 0 100%, 30% 100%, 100% 0)",
                 transform: "skewX(-16deg)",
@@ -133,14 +133,14 @@ export default function HeroBanner({
             />
             {/* Middle Broader Royal Purple & Gold Slash */}
             <div
-              className="absolute inset-y-0 left-3 w-10 bg-gradient-to-b from-[#356b71] via-[#123743] to-[#102f3a] opacity-95 shadow-2xl"
+              className="absolute inset-y-0 left-3 w-10 bg-gradient-to-b from-[#80669a] via-[#5d3a7a] to-[#4b2c69] opacity-95 shadow-2xl"
               style={{
                 transform: "skewX(-16deg)",
               }}
             />
             {/* Inner Gold Pinstripe */}
             <div
-              className="absolute inset-y-0 left-12 w-1.5 bg-[#c6b384]"
+              className="absolute inset-y-0 left-12 w-1.5 bg-[#c3addb]"
               style={{
                 transform: "skewX(-16deg)",
               }}
@@ -163,17 +163,17 @@ export default function HeroBanner({
             />
             
             {/* Vignette Gradients */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#102f3a]/60 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102f3a]/70 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#4b2c69]/60 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#4b2c69]/70 via-transparent to-transparent pointer-events-none" />
           </div>
 
           {/* Bottom-Right Circular "0%" Badge (Exact Ref 1) */}
           <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#102f3a]/95 border-2 border-[#b49a68] flex flex-col items-center justify-center text-center shadow-2xl shadow-[#102f3a] backdrop-blur-md">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#4b2c69]/95 border-2 border-[#a98ac7] flex flex-col items-center justify-center text-center shadow-2xl shadow-[#4b2c69] backdrop-blur-md">
               <span className="text-base sm:text-xl font-black text-white leading-none">
                 0%
               </span>
-              <span className="text-[7px] sm:text-[8px] font-black tracking-tighter text-[#b49a68] uppercase mt-0.5">
+              <span className="text-[7px] sm:text-[8px] font-black tracking-tighter text-[#a98ac7] uppercase mt-0.5">
                 HARSH CHEMICALS
               </span>
             </div>
