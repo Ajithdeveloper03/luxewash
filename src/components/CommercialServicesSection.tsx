@@ -199,12 +199,13 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
               >
                 Request Service Arrangement
               </button>
-              <a
-                href="#approach"
+              <button
+                type="button"
+                onClick={() => onOpenQuote()}
                 className="border border-[#a98ac7]/40 hover:border-[#c3addb] text-white px-6 py-3.5 rounded text-xs sm:text-sm font-medium transition-colors"
               >
                 Our 4-Step Process
-              </a>
+              </button>
             </div>
 
           </div>

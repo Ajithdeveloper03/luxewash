@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { assetPath } from "@/lib/site";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface HeroSectionProps {
   onOpenPlanCare: () => void;
@@ -27,12 +27,12 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
             </div>
 
             {/* Giant Editorial Serif Headline */}
-            <h1 className="font-serif text-[46px] sm:text-[62px] xl:text-[74px] leading-[1.04] text-[#4b2c69] font-medium tracking-[-0.02em] mb-7">
-              <span>Dependable laundry.</span>
+            <h1 className="font-serif text-[30px] sm:text-[62px] xl:text-[74px] leading-[1.04] text-[#4b2c69] font-medium tracking-[-0.02em] mb-7">
+              <span className="whitespace-nowrap">Dependable laundry.</span>
               <br />
-              <span>Built for business.</span>
+              <span className="whitespace-nowrap">Built for business.</span>
               <br />
-              <span className="italic font-normal text-[#8c68b2]">
+              <span className="italic font-normal text-[#8c68b2] whitespace-nowrap">
                 Residences, too.
               </span>
             </h1>
@@ -53,13 +53,14 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
                 <ArrowUpRight className="w-4 h-4 text-[#e8ddf2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
-              <a
-                href="#industries"
+              <button
+                type="button"
+                onClick={onOpenPlanCare}
                 className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#4b2c69] hover:text-[#8c68b2] transition-colors border-b border-[#4b2c69]/40 hover:border-[#8c68b2] pb-0.5"
               >
                 <span>Explore Who We Serve</span>
-                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform text-[#8c68b2]" />
-              </a>
+                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[#8c68b2]" />
+              </button>
 
             </div>
 

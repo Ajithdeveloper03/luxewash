@@ -76,12 +76,13 @@ export default function IndustrialHeroBanner({ onOpenQuote }: IndustrialHeroBann
               <ArrowUpRight className="w-4 h-4 text-[#4b2c69] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
 
-            <a
-              href="#industries"
+            <button
+              type="button"
+              onClick={() => onOpenQuote()}
               className="brand-button-gold inline-flex items-center gap-2 rounded border px-5 py-3 text-[13px] font-semibold backdrop-blur-md"
             >
               <span>View Services</span>
-            </a>
+            </button>
           </div>
 
           {/* Trust Indicators Row */}

@@ -68,7 +68,7 @@ export default function FAQSection() {
                 </div>
 
                 {isOpen && (
-                  <div className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-[#665c70] pr-8 animate-fadeIn">
+                  <div className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-[#665c70] pr-8 text-justify animate-fadeIn">
                     {faq.a}
                   </div>
                 )}

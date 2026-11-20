@@ -115,7 +115,7 @@ export default function FAQ() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-[#f7f3fb] pt-4 animate-in fade-in duration-200">
+                    <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed text-justify border-t border-[#f7f3fb] pt-4 animate-in fade-in duration-200">
                       {faq.a}
                     </div>
                   )}

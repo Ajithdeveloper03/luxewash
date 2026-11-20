@@ -31,6 +31,10 @@ body {
   overflow-x: hidden;
 }
 
+p {
+  text-align: justify !important;
+}
+
 .font-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
 }

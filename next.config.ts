@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  basePath: "/luxewash",
   output: "export",
+  basePath: "/luxewash",
   trailingSlash: true,
   images: {
     unoptimized: true,

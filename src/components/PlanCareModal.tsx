@@ -2,286 +2,182 @@
 
 import React, { useState } from "react";
 import { X, CheckCircle2, ArrowRight } from "lucide-react";
+import { siteBasePath } from "@/lib/site";
 
 interface PlanCareModalProps {
   isOpen: boolean;
   onClose: () => void;
   preSelectedIndustry?: string;
-  estimateSummary?: string;
 }
+
+interface EnquiryDetails {
+  name: string;
+  email: string;
+  phone: string;
+  serviceType: string;
+}
+
+const serviceTypes = [
+  "Hotels & Resorts",
+  "Healthcare & Institutions",
+  "Restaurants & Catering",
+  "Residences",
+  "Other Business",
+];
 
 export default function PlanCareModal({
   isOpen,
   onClose,
   preSelectedIndustry,
-  estimateSummary,
 }: PlanCareModalProps) {
-  const [industry, setIndustry] = useState<string>(preSelectedIndustry || "Hotels & Resorts");
-  const [businessName, setBusinessName] = useState("");
-  const [contactName, setContactName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [weeklyVolume, setWeeklyVolume] = useState("500 - 2,000 lbs");
-  const [selectedServices, setSelectedServices] = useState<string[]>([
-    "Bed Linen & Duvets",
-    "Bath Towels & Robes",
-  ]);
-  const [notes, setNotes] = useState(estimateSummary ? `Projected: ${estimateSummary}` : "");
-  const [referenceId, setReferenceId] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedDetails, setSubmittedDetails] = useState<EnquiryDetails | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   if (!isOpen) return null;
 
-  const toggleService = (srv: string) => {
-    if (selectedServices.includes(srv)) {
-      setSelectedServices(selectedServices.filter((s) => s !== srv));
-    } else {
-      setSelectedServices([...selectedServices, srv]);
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const details = {
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      serviceType: String(formData.get("serviceType") ?? ""),
+    };
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch(`${siteBasePath}/api/enquiry/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(details),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "We could not send your enquiry. Please try again.");
+      }
+
+      setSubmittedDetails(details);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "We could not send your enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setReferenceId(`LXW-${Math.floor(100000 + Math.random() * 900000)}`);
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setIsSubmitted(false);
-    onClose();
-  };
+  const inputClassName = "w-full rounded border border-[#e4d9ee] bg-white px-3.5 py-3 text-sm text-[#39204f] outline-none transition focus:border-[#8c68b2] focus:ring-2 focus:ring-[#8c68b2]/20";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4b2c69]/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#f7f3fb] text-[#4b2c69] border border-[#e4d9ee] shadow-2xl rounded-sm max-h-[92vh] overflow-y-auto">
-        
-        {/* Modal Top Bar */}
-        <div className="sticky top-0 bg-[#f7f3fb] border-b border-[#e4d9ee] px-6 sm:px-8 py-5 flex items-center justify-between z-10">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#4b2c69]/70 p-4 backdrop-blur-sm animate-fadeIn"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="enquiry-title"
+        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-xl border border-[#e4d9ee] bg-[#f7f3fb] text-[#4b2c69] shadow-2xl"
+      >
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e4d9ee] bg-[#f7f3fb] px-5 py-4 sm:px-7">
           <div>
-            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#8c68b2] block">
-              COMMERCIAL INQUIRY
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8c68b2]">
+              LAUNDRY ENQUIRY
             </span>
-            <h3 className="font-serif text-2xl font-semibold text-[#4b2c69] mt-0.5">
-              Plan Your Laundry Care
-            </h3>
+            <h2 id="enquiry-title" className="mt-1 font-serif text-2xl font-semibold">
+              {submittedDetails ? "Thank you" : "Request a call back"}
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded text-[#665c70] hover:text-[#4b2c69] hover:bg-[#f0e8f7]/60 transition-colors"
-            aria-label="Close dialog"
+            aria-label="Close enquiry form"
+            className="rounded p-2 text-[#665c70] transition hover:bg-[#f0e8f7] hover:text-[#4b2c69]"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {isSubmitted ? (
-          <div className="p-8 sm:p-12 text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-[#f0e8f7] text-[#8c68b2] flex items-center justify-center mx-auto mb-2">
-              <CheckCircle2 className="w-10 h-10" />
-            </div>
-            <h4 className="font-serif text-3xl font-semibold text-[#4b2c69]">
-              Consultation Request Received
-            </h4>
-            <p className="text-sm text-[#665c70] max-w-md mx-auto leading-relaxed">
-              Thank you, <strong>{contactName || "partner"}</strong>. Our laundry care team will review the requirements for <strong>{businessName || "your business or residence"}</strong> and contact you within 2 business hours to discuss service and collection options.
-            </p>
-            <div className="p-4 bg-[#f2ebf8] border border-[#e8ddf2]/60 rounded text-xs text-[#39204f] max-w-md mx-auto text-left space-y-1">
-              <div><strong>Reference ID:</strong> {referenceId}</div>
-              <div><strong>Selected Industry:</strong> {industry}</div>
-              {estimateSummary && <div><strong>Calculated Volume:</strong> {estimateSummary}</div>}
-            </div>
-            <div className="pt-4">
-              <button
-                onClick={handleReset}
-                className="bg-[#4b2c69] hover:bg-[#39204f] text-white px-8 py-3 rounded text-xs font-semibold uppercase tracking-wider transition-all"
-              >
-                Close &amp; Return to Overview
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
-            
-            {/* Industry Selection */}
+        {submittedDetails ? (
+          <div className="space-y-5 p-6 text-center sm:p-8">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[#8c68b2]" />
             <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-2.5">
-                Target Industry / Property Type
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  "Hotels & Resorts",
-                  "Healthcare & Institutions",
-                  "Restaurants & Catering",
-                  "Residences",
-                ].map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setIndustry(item)}
-                    className={`py-2 px-2 text-xs font-medium rounded border text-center transition-all ${
-                      industry === item
-                        ? "bg-[#4b2c69] text-white border-[#4b2c69]"
-                        : "bg-white text-[#665c70] border-[#e4d9ee] hover:border-[#c3addb]"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Business & Contact Name */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-1.5">
-                  Establishment / Company Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. The Grand Carlton Hotel"
-                  value={businessName}
-                  onChange={(e) => setBusinessName(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#e4d9ee] focus:border-[#8c68b2] focus:ring-1 focus:ring-[#8c68b2] px-3.5 py-2.5 rounded outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-1.5">
-                  Contact Person &amp; Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Julian Cole, Operations Mgr"
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#e4d9ee] focus:border-[#8c68b2] focus:ring-1 focus:ring-[#8c68b2] px-3.5 py-2.5 rounded outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Email & Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-1.5">
-                  Business Email *
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="operations@grandcarlton.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#e4d9ee] focus:border-[#8c68b2] focus:ring-1 focus:ring-[#8c68b2] px-3.5 py-2.5 rounded outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-1.5">
-                  Direct Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="+1 (555) 234-5678"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full text-sm bg-white border border-[#e4d9ee] focus:border-[#8c68b2] focus:ring-1 focus:ring-[#8c68b2] px-3.5 py-2.5 rounded outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Weekly Volume */}
-            <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-2">
-                Estimated Weekly Textile Weight
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                {["Under 500 lbs", "500 - 2,000 lbs", "2,000 - 8,000 lbs", "8,000+ lbs (Industrial)"].map(
-                  (vol) => (
-                    <button
-                      key={vol}
-                      type="button"
-                      onClick={() => setWeeklyVolume(vol)}
-                      className={`py-2 px-2 rounded border text-center font-medium transition-all ${
-                        weeklyVolume === vol
-                          ? "bg-[#39204f] text-white border-[#39204f]"
-                          : "bg-white text-[#665c70] border-[#e4d9ee]"
-                      }`}
-                    >
-                      {vol}
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
-
-            {/* Textiles Included */}
-            <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-2">
-                Textile Types Required
-              </label>
-              <div className="flex flex-wrap gap-2 text-xs">
-                {[
-                  "Bed Linen & Duvets",
-                  "Bath Towels & Robes",
-                  "Tablecloths & Napkins",
-                  "Chef Aprons & Kitchen Rags",
-                  "Medical Scrubs & Patient Gowns",
-                  "Spa Sheets & Treatment Blankets",
-                ].map((srv) => {
-                  const isChecked = selectedServices.includes(srv);
-                  return (
-                    <button
-                      key={srv}
-                      type="button"
-                      onClick={() => toggleService(srv)}
-                      className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
-                        isChecked
-                          ? "bg-[#5d3a7a] text-white border-[#5d3a7a]"
-                          : "bg-white text-[#665c70] border-[#e4d9ee] hover:border-[#c3addb]"
-                      }`}
-                    >
-                      {isChecked ? "✓ " : "+ "}
-                      {srv}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Notes */}
-            <div>
-              <label className="block text-xs font-semibold tracking-wider uppercase text-[#39204f] mb-1.5">
-                Special Logistics, Turnaround, or Delivery Preferences
-              </label>
-              <textarea
-                rows={3}
-                placeholder="Mention specific pickup times, RFID tracking requirements, or current pain points..."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                className="w-full text-sm bg-white border border-[#e4d9ee] focus:border-[#8c68b2] focus:ring-1 focus:ring-[#8c68b2] px-3.5 py-2.5 rounded outline-none resize-none"
-              />
-            </div>
-
-            {/* Submit Button */}
-            <div className="pt-2">
-              <button
-                type="submit"
-                className="brand-button w-full flex items-center justify-center gap-2 rounded border py-3.5 text-xs font-semibold uppercase tracking-wider transition-all"
-              >
-                <span>Submit Care Plan Request</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <p className="text-[11px] text-[#665c70] text-center mt-2.5">
-                Residential and commercial laundry enquiries are welcome.
+              <h3 className="font-serif text-2xl font-semibold">Thanks, {submittedDetails.name}.</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#665c70]">
+                Your enquiry email was sent successfully. Here are the details you submitted:
               </p>
             </div>
+            <dl className="mx-auto max-w-md space-y-2 rounded-lg border border-[#e4d9ee] bg-white p-4 text-left text-sm">
+              <div className="flex flex-wrap gap-1"><dt className="font-semibold">Service:</dt><dd>{submittedDetails.serviceType}</dd></div>
+              <div className="flex flex-wrap gap-1"><dt className="font-semibold">Name:</dt><dd>{submittedDetails.name}</dd></div>
+              <div className="flex flex-wrap gap-1"><dt className="font-semibold">Phone:</dt><dd>{submittedDetails.phone}</dd></div>
+              <div className="flex flex-wrap gap-1"><dt className="font-semibold">Email:</dt><dd>{submittedDetails.email}</dd></div>
+            </dl>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded bg-[#4b2c69] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#39204f]"
+            >
+              Close
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-7">
+            <p className="text-sm leading-relaxed text-[#665c70]">
+              Leave your contact details and choose the service you’re interested in.
+            </p>
 
+            <div>
+              <label htmlFor="enquiry-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#39204f]">Name *</label>
+              <input id="enquiry-name" name="name" type="text" autoComplete="name" required placeholder="Your name" className={inputClassName} />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="enquiry-phone" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#39204f]">Phone *</label>
+                <input id="enquiry-phone" name="phone" type="tel" autoComplete="tel" required placeholder="Your phone number" className={inputClassName} />
+              </div>
+              <div>
+                <label htmlFor="enquiry-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#39204f]">Email *</label>
+                <input id="enquiry-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" className={inputClassName} />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="enquiry-service" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#39204f]">Service type *</label>
+              <select
+                id="enquiry-service"
+                name="serviceType"
+                defaultValue={serviceTypes.includes(preSelectedIndustry ?? "") ? preSelectedIndustry : ""}
+                required
+                className={inputClassName}
+              >
+                <option value="" disabled>Select a service</option>
+                {serviceTypes.map((service) => <option key={service} value={service}>{service}</option>)}
+              </select>
+            </div>
+
+            {submitError && (
+              <p role="alert" className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                {submitError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="brand-button flex w-full items-center justify-center gap-2 rounded border py-3.5 text-sm font-semibold transition"
+            >
+              <span>{isSubmitting ? "Sending…" : "Send enquiry"}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </form>
         )}
-
       </div>
     </div>
   );
