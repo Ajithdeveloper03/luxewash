@@ -7,7 +7,7 @@ import ReplicaFeatures from "@/components/ReplicaFeatures";
 import ReplicaIndustries from "@/components/ReplicaIndustries";
 import ReplicaExperience from "@/components/ReplicaExperience";
 import ReplicaTestimonial from "@/components/ReplicaTestimonial";
-import ReplicaFiberEngineering from "@/components/ReplicaFiberEngineering";
+// import ReplicaFiberEngineering from "@/components/ReplicaFiberEngineering";
 import ReplicaContact from "@/components/ReplicaContact";
 import ReplicaFooter from "@/components/ReplicaFooter";
 import ScrollBackgroundCanvas from "@/components/ScrollBackgroundCanvas";
@@ -47,7 +47,7 @@ export default function Home() {
       <ReplicaContact />
 
       {/* 8. Dark Macroscopic Fiber Restoration Section (Pinned ScrollTrigger Animation) */}
-      <ReplicaFiberEngineering />
+      {/* <ReplicaFiberEngineering /> */}
 
       {/* 9. Minimal Footer */}
       <ReplicaFooter />
