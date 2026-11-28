@@ -111,11 +111,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#testimonials" className="hover:text-[#c3addb] transition-colors">
-                  Client Reviews
-                </Link>
-              </li>
-              <li>
                 <Link href="#faq" className="hover:text-[#c3addb] transition-colors">
                   FAQ & Policies
                 </Link>

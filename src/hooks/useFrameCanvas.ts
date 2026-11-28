@@ -12,6 +12,7 @@ if (typeof window !== "undefined") {
 interface UseFrameCanvasOptions {
   folder: string;
   totalFrames: number;
+  frameFilename?: (frameNumber: number) => string;
   triggerRef: React.RefObject<HTMLElement | null>;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   scrubSpeed?: number;
@@ -23,9 +24,14 @@ interface UseFrameCanvasOptions {
   onProgress?: (progress: number, frameIndex: number) => void;
 }
 
+function numberedFrameFilename(frameNumber: number) {
+  return `ezgif-frame-${String(frameNumber).padStart(3, "0")}.jpg`;
+}
+
 export function useFrameCanvas({
   folder,
   totalFrames,
+  frameFilename = numberedFrameFilename,
   triggerRef,
   canvasRef,
   scrubSpeed = 1.2,
@@ -37,7 +43,8 @@ export function useFrameCanvas({
   onProgress,
 }: UseFrameCanvasOptions) {
   const imagesRef = useRef<HTMLImageElement[]>([]);
-  const lastRenderedIndexRef = useRef<number>(-1);
+  const lastDrawnImageRef = useRef<HTMLImageElement | null>(null);
+  const canvasSizeRef = useRef<{ width: number; height: number; dpr: number } | null>(null);
   const currentFrameRef = useRef<number>(0);
   const animFrameIdRef = useRef<number | null>(null);
   const onProgressRef = useRef(onProgress);
@@ -50,10 +57,9 @@ export function useFrameCanvas({
   const getFrameUrl = useCallback(
     (index: number) => {
       const frameNum = Math.min(totalFrames, Math.max(1, index + 1));
-      const padded = String(frameNum).padStart(3, "0");
-      return assetPath(`/${folder}/ezgif-frame-${padded}.jpg`);
+      return assetPath(`/${folder}/${frameFilename(frameNum)}`);
     },
-    [folder, totalFrames]
+    [folder, frameFilename, totalFrames]
   );
 
   const renderFrame = useCallback(
@@ -92,9 +98,13 @@ export function useFrameCanvas({
 
       if (!img || !img.complete || img.naturalWidth === 0) return;
 
-      const cw = canvas.parentElement?.clientWidth || window.innerWidth;
-      const ch = canvas.parentElement?.clientHeight || window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (img === lastDrawnImageRef.current) return;
+
+      const { width: cw, height: ch, dpr } = canvasSizeRef.current ??= {
+        width: canvas.parentElement?.clientWidth || window.innerWidth,
+        height: canvas.parentElement?.clientHeight || window.innerHeight,
+        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+      };
 
       const targetW = Math.floor(cw * dpr);
       const targetH = Math.floor(ch * dpr);
@@ -151,68 +161,83 @@ export function useFrameCanvas({
       const offsetY = (ch - renderH) / 2;
 
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
+      ctx.imageSmoothingQuality = "medium";
       ctx.drawImage(img, offsetX, offsetY, renderW, renderH);
 
       ctx.restore();
-      lastRenderedIndexRef.current = targetIdx;
+      lastDrawnImageRef.current = img;
     },
     [backgroundColor, canvasRef, fitMode, mobileOffsetX, scaleMultiplier, totalFrames]
   );
 
-  // Preload all frames progressively
+  const requestDraw = useCallback(() => {
+    if (animFrameIdRef.current !== null) return;
+    animFrameIdRef.current = requestAnimationFrame(() => {
+      animFrameIdRef.current = null;
+      renderFrame(currentFrameRef.current);
+    });
+  }, [renderFrame]);
+
+  // Load nearby frames first without flooding the browser's image decoder.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
     const images: HTMLImageElement[] = new Array(totalFrames);
+    const requested = new Set<number>();
+    const nearbyRadius = 12;
     imagesRef.current = images;
+    lastDrawnImageRef.current = null;
+    let active = true;
+    let pending = 0;
+    let nextSequentialFrame = 0;
 
-    const frame0 = new Image();
-    frame0.src = getFrameUrl(0);
-    frame0.onload = () => {
-      images[0] = frame0;
-      setIsLoaded(true);
-      renderFrame(0);
-    };
-    images[0] = frame0;
-
-    // Priority batch
-    const priorityLimit = Math.min(35, totalFrames);
-    for (let i = 1; i < priorityLimit; i++) {
-      const img = new Image();
-      img.src = getFrameUrl(i);
-      img.onload = () => {
-        if (currentFrameRef.current === i) {
-          renderFrame(i);
-        }
-      };
-      images[i] = img;
+    function nextFrame() {
+      const current = currentFrameRef.current;
+      for (let offset = 0; offset <= nearbyRadius; offset++) {
+        const ahead = current + offset;
+        const behind = current - offset;
+        if (ahead < totalFrames && !requested.has(ahead)) return ahead;
+        if (behind >= 0 && !requested.has(behind)) return behind;
+      }
+      while (requested.has(nextSequentialFrame)) nextSequentialFrame++;
+      return nextSequentialFrame;
     }
 
-    // Remaining frames
-    const timer = setTimeout(() => {
-      for (let i = priorityLimit; i < totalFrames; i++) {
-        const img = new Image();
-        img.src = getFrameUrl(i);
-        img.onload = () => {
-          if (currentFrameRef.current === i) {
-            renderFrame(i);
-          }
-        };
-        images[i] = img;
+    async function loadFrame(index: number) {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = getFrameUrl(index);
+      try {
+        await image.decode();
+        if (!active) return;
+        images[index] = image;
+        if (index === 0) setIsLoaded(true);
+        requestDraw();
+      } catch {
+        // Keep showing the closest available frame if an asset fails.
+      } finally {
+        pending--;
+        fillQueue();
       }
-    }, 50);
+    }
+
+    function fillQueue() {
+      while (active && pending < 4 && requested.size < totalFrames) {
+        const index = nextFrame();
+        requested.add(index);
+        pending++;
+        void loadFrame(index);
+      }
+    }
+
+    fillQueue();
 
     return () => {
-      clearTimeout(timer);
-      images.forEach((img) => {
-        if (img) {
-          img.onload = null;
-          img.onerror = null;
-        }
-      });
+      active = false;
+      if (animFrameIdRef.current !== null) {
+        cancelAnimationFrame(animFrameIdRef.current);
+        animFrameIdRef.current = null;
+      }
     };
-  }, [getFrameUrl, renderFrame, totalFrames]);
+  }, [getFrameUrl, requestDraw, totalFrames]);
 
   // Slow, Steady, Smooth Pinned GSAP ScrollTrigger Playhead
   useEffect(() => {
@@ -228,6 +253,19 @@ export function useFrameCanvas({
       gsap.to(playhead, {
         frame: totalFrames - 1,
         ease: "none",
+        onUpdate(this: gsap.core.Tween) {
+          const targetIdx = Math.min(
+            totalFrames - 1,
+            Math.max(0, Math.round(playhead.frame))
+          );
+
+          if (targetIdx !== currentFrameRef.current) {
+            currentFrameRef.current = targetIdx;
+            requestDraw();
+          }
+
+          onProgressRef.current?.(this.progress(), targetIdx);
+        },
         scrollTrigger: {
           trigger: triggerEl,
           start: "top top",
@@ -237,27 +275,6 @@ export function useFrameCanvas({
           scrub: scrubSpeed,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const targetIdx = Math.min(
-              totalFrames - 1,
-              Math.max(0, Math.round(playhead.frame))
-            );
-
-            currentFrameRef.current = targetIdx;
-
-            if (targetIdx !== lastRenderedIndexRef.current) {
-              if (animFrameIdRef.current) {
-                cancelAnimationFrame(animFrameIdRef.current);
-              }
-              animFrameIdRef.current = requestAnimationFrame(() => {
-                renderFrame(targetIdx);
-              });
-            }
-
-            if (onProgressRef.current) {
-              onProgressRef.current(self.progress, targetIdx);
-            }
-          },
         },
       });
     }, triggerEl);
@@ -266,18 +283,18 @@ export function useFrameCanvas({
     ScrollTrigger.refresh();
 
     const handleResize = () => {
-      renderFrame(currentFrameRef.current);
-      ScrollTrigger.refresh();
+      canvasSizeRef.current = null;
+      lastDrawnImageRef.current = null;
+      requestDraw();
     };
 
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      if (animFrameIdRef.current) cancelAnimationFrame(animFrameIdRef.current);
       ctx.revert();
     };
-  }, [renderFrame, scrubSpeed, scrollDistance, totalFrames, triggerRef]);
+  }, [requestDraw, scrubSpeed, scrollDistance, totalFrames, triggerRef]);
 
   return {
     isLoaded,

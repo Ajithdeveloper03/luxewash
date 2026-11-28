@@ -9,11 +9,11 @@ export default function FAQSection() {
   const faqs = [
     {
       q: "How does LuxeWash prevent textile loss and mix-ups?",
-      a: "Every client inventory is handled in segregated, dedicated clean-transport laundry cages. For larger commercial partners, we provide discreet heat-seal matrix barcode or passive RFID tracking chips on all high-rotation bed sheets and uniforms, offering 100% accountability on piece counts.",
+      a: "Every client inventory is handled in segregated, dedicated clean-transport laundry cages. For larger commercial partners, we provide discreet heat-seal matrix barcode or passive RFID tracking chips on all high-rotation bed sheets and workwear, offering 100% accountability on piece counts.",
     },
     {
-      q: "How does residential laundry collection work?",
-      a: "We arrange convenient collection and delivery schedules for residential customers. Timing and service frequency are planned around your laundry volume and routine.",
+      q: "How does laundry collection work?",
+      a: "We agree on collection and delivery times based on your laundry volume and routine.",
     },
     {
       q: "Do you handle specialized stains and delicate luxury fabrics?",
@@ -44,7 +44,7 @@ export default function FAQSection() {
           </div>
 
           <h2 className="font-serif text-[34px] sm:text-[42px] leading-[1.1] text-[#4b2c69] font-medium tracking-tight">
-            B2B &amp; Residential Laundry FAQs
+            Laundry Service FAQs
           </h2>
         </div>
 

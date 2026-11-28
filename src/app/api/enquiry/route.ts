@@ -5,8 +5,11 @@ export const runtime = "nodejs";
 const allowedServiceTypes = new Set([
   "Hotels & Resorts",
   "Healthcare & Institutions",
+  "Hospitals & Healthcare",
   "Restaurants & Catering",
   "Residences",
+  "Workwear & Bulk Linen",
+  "Homes & Households",
   "Other Business",
 ]);
 

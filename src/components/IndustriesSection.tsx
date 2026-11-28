@@ -10,16 +10,16 @@ const industries = [
     description: "Crisp bed linen, fresh towels, and guest-ready room textiles on schedule.",
   },
   {
-    title: "Healthcare & Institutions",
-    description: "Hygienically processed patient linen, uniforms, and institutional textiles.",
+    title: "Hospitals & Healthcare",
+    description: "Hygienically processed patient linen, staff apparel, and institutional textiles.",
   },
   {
-    title: "Uniforms & Workwear",
-    description: "Scheduled bulk laundry care for staff uniforms, workwear, and business textiles.",
+    title: "Workwear & Bulk Linen",
+    description: "Scheduled bulk laundry care for workwear, staff apparel, and business textiles.",
   },
   {
-    title: "Residences",
-    description: "Laundry care for residential customers, with convenient pickup for bedding, towels, and everyday garments.",
+    title: "Homes & Households",
+    description: "Scheduled pickup for household bedding, towels, and everyday garments.",
   },
 ];
 

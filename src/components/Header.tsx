@@ -35,7 +35,6 @@ export default function Header({
     { name: "SERVICES", href: "#services" },
     { name: "HOW IT WORKS", href: "#how-it-works" },
     { name: "PRICING", href: "#pricing" },
-    { name: "TESTIMONIALS", href: "#testimonials" },
     { name: "FAQ", href: "#faq" },
     { name: "CONTACT", href: "#contact" },
   ];

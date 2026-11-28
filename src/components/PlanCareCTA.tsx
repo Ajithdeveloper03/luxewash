@@ -11,8 +11,8 @@ const industries = [
   "Hotels & Resorts",
   "Restaurants & Catering",
   "Salons & Spas",
-  "Healthcare & Institutions",
-  "Residences",
+  "Hospitals & Healthcare",
+  "Homes & Households",
   "Other Business",
 ];
 
@@ -21,8 +21,8 @@ function matchIndustry(value: string) {
   if (/hotel|hospitality/i.test(value)) return "Hotels & Resorts";
   if (/restaurant|catering|dining/i.test(value)) return "Restaurants & Catering";
   if (/salon|spa/i.test(value)) return "Salons & Spas";
-  if (/health|medical|hospital/i.test(value)) return "Healthcare & Institutions";
-  if (/residen|home|residence/i.test(value)) return "Residences";
+  if (/health|medical|hospital/i.test(value)) return "Hospitals & Healthcare";
+  if (/residen|home|household/i.test(value)) return "Homes & Households";
   return "Other Business";
 }
 
@@ -55,11 +55,11 @@ export default function PlanCareCTA({ initialIndustry }: PlanCareCTAProps) {
           </div>
 
           <h2 className="mb-5 font-serif text-[36px] font-medium leading-[1.08] tracking-tight text-[#4b2c69] sm:text-[44px] xl:text-[50px]">
-            Ready for a more reliable <span className="heading-mark-lilac">B2B laundry</span> partner?
+            Ready for a more reliable <span className="heading-mark-lilac">laundry</span> partner?
           </h2>
 
           <p className="mb-7 max-w-[540px] text-sm leading-relaxed text-[#e8ddf2]/85 sm:text-base">
-            <span className="text-[#665c70]">Tell us about your business and laundry needs. Residential service is available as well.</span>
+            <span className="text-[#665c70]">Tell us what needs washing and how often you need collection.</span>
           </p>
 
           <div className="flex items-center gap-2 text-xs text-[#665c70] sm:text-sm">
@@ -87,8 +87,8 @@ export default function PlanCareCTA({ initialIndustry }: PlanCareCTAProps) {
                 <p className="mt-1 text-sm text-[#665c70]">Share a few details and we’ll tailor a collection plan for you.</p>
               </div>
               <div>
-                <label htmlFor="partner-business" className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#665c70]">Business / residence name *</label>
-                <input id="partner-business" name="businessName" required autoComplete="organization" placeholder="Business or residence name" className="w-full rounded-md border border-[#e4d9ee] bg-white px-3.5 py-3 text-sm outline-none transition focus:border-[#4b2c69] focus:ring-2 focus:ring-[#4b2c69]/15" />
+                <label htmlFor="partner-business" className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#665c70]">Customer or organization name *</label>
+                <input id="partner-business" name="businessName" required autoComplete="organization" placeholder="Customer or organization name" className="w-full rounded-md border border-[#e4d9ee] bg-white px-3.5 py-3 text-sm outline-none transition focus:border-[#4b2c69] focus:ring-2 focus:ring-[#4b2c69]/15" />
               </div>
               <div>
                 <label htmlFor="partner-contact" className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#665c70]">Contact person *</label>

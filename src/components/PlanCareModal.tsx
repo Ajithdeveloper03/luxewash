@@ -19,9 +19,10 @@ interface EnquiryDetails {
 
 const serviceTypes = [
   "Hotels & Resorts",
-  "Healthcare & Institutions",
+  "Hospitals & Healthcare",
   "Restaurants & Catering",
-  "Residences",
+  "Workwear & Bulk Linen",
+  "Homes & Households",
   "Other Business",
 ];
 

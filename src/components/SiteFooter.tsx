@@ -63,9 +63,9 @@ export default function SiteFooter() {
               <li><a href="#industries" className="hover:text-white transition-colors">Hotels &amp; Resorts</a></li>
               <li><a href="#industries" className="hover:text-white transition-colors">Restaurants &amp; Catering</a></li>
               <li><a href="#industries" className="hover:text-white transition-colors">Salons &amp; Day Spas</a></li>
-              <li><a href="#industries" className="hover:text-white transition-colors">Clinics &amp; Healthcare</a></li>
-              <li><a href="#industries" className="hover:text-white transition-colors">Corporate Uniforms</a></li>
-              <li><a href="#industries" className="hover:text-white transition-colors">Residences</a></li>
+              <li><a href="#industries" className="hover:text-white transition-colors">Hospitals &amp; Healthcare</a></li>
+              <li><a href="#industries" className="hover:text-white transition-colors">Workwear &amp; Bulk Linen</a></li>
+              <li><a href="#industries" className="hover:text-white transition-colors">Homes &amp; Households</a></li>
             </ul>
           </div>
 

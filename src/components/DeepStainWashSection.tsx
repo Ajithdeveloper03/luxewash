@@ -4,22 +4,22 @@ import React, { useRef } from "react";
 import { Sparkles } from "lucide-react";
 import { useFrameCanvas } from "@/hooks/useFrameCanvas";
 
+function backgroundFrameFilename(frameNumber: number) {
+  return `${String(frameNumber).padStart(4, "0")}.jpg`;
+}
+
 export default function DeepStainWashSection() {
   const containerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Slow, steady, smooth pinned ScrollTrigger until all 238 frames complete
   useFrameCanvas({
-    folder: "punching-frames",
-    totalFrames: 238,
+    folder: "deep-stain-frames",
+    totalFrames: 300,
+    frameFilename: backgroundFrameFilename,
     triggerRef: containerRef,
-    canvasRef: canvasRef,
-    scrubSpeed: 1.3,
+    canvasRef,
+    scrubSpeed: 0.45,
     scrollDistance: "+=450%",
-    fitMode: "cover",
-    mobileOffsetX: -0.12,
-    scaleMultiplier: 1.02,
-    backgroundColor: "#00142d",
   });
 
   return (
@@ -27,11 +27,11 @@ export default function DeepStainWashSection() {
       <section
         id="extraction"
         ref={containerRef}
-        className="relative w-full h-screen bg-[#00142d] text-white overflow-hidden flex items-end sm:items-center justify-start px-4 sm:px-8 md:px-12 lg:px-16 pb-10 sm:pb-0 not-italic select-none"
+        className="relative w-full h-svh bg-[#00142d] text-white overflow-hidden flex items-end sm:items-center justify-start px-4 sm:px-8 md:px-12 lg:px-16 pb-10 sm:pb-0 not-italic select-none"
       >
-        {/* Background Canvas: 238 Punching Frames Pinned on ScrollTrigger */}
-        <div className="absolute inset-0 size-full pointer-events-none z-0">
+        <div aria-hidden="true" className="absolute inset-0 size-full pointer-events-none z-0">
           <canvas ref={canvasRef} className="w-full h-full object-cover block" />
+          <div className="absolute inset-0 bg-slate-950/25 sm:bg-slate-950/20 lg:bg-transparent" />
         </div>
 
         {/* Minimal Content Kept Strictly on the LEFT Side (Right side completely clear) */}

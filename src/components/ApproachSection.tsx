@@ -1,41 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
 import Image from "next/image";
 import { assetPath } from "@/lib/site";
-import { Plus, Minus, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface ApproachSectionProps {
   onOpenPlanCare: () => void;
 }
 
 export default function ApproachSection({ onOpenPlanCare }: ApproachSectionProps) {
-  const [activeStep, setActiveStep] = useState<number | null>(0);
-
   const steps = [
     {
-      number: "01",
-      title: "Care that starts with understanding",
-      subtitle: "Fabric types and handling instructions come first.",
-      details:
-        "Every textile blend requires calibrated wash chemistry, thermal regulation, and mechanical action. We catalog your inventory specifications, fiber compositions (Egyptian cotton, sateen weaves, microfiber, blended synthetics), and specific stain-resistance requirements before processing a single piece.",
-      metrics: ["Individual Fiber Analysis", "pH-Balanced Formulations", "Zero Harsh Bleach"],
+      title: "Review your laundry needs",
+      details: "Tell us what needs washing, how much you send, and which items need special handling. We agree on the service, schedule, and finishing requirements.",
     },
     {
-      number: "02",
-      title: "A plan around your operation",
-      subtitle: "Discuss volume, frequency and service priorities.",
-      details:
-        "Your laundry rhythm dictates our collection plan. We arrange reliable schedules for hotels, healthcare teams, restaurants, and uniform programs, with residential pickup also available.",
-      metrics: ["7-Day Scheduled Routes", "Surge Volume Headroom", "Sealed Clean-Transport Carts"],
+      title: "Schedule collection",
+      details: "We arrange a pickup window that suits you and collect the items for sorting and processing.",
     },
     {
-      number: "03",
-      title: "Clear expectations from the outset",
-      subtitle: "Agree on scope, finishing and commercial terms.",
-      details:
-        "Transparent per-pound or per-piece billing with zero hidden surcharges. Real-time digital manifest tracking, loss mitigation guarantees, and explicit moisture-retention and ironed-finish standards defined in an enforceable Service Level Agreement.",
-      metrics: ["Guaranteed Turnaround SLA", "Digital Weight Manifests", "Single Point of Contact"],
+      title: "Wash and finish",
+      details: "We sort items by fabric and care instructions, treat stains where needed, then wash, dry, and press or fold them as agreed.",
+    },
+    {
+      title: "Check and deliver",
+      details: "We check the finished items, pack them for transport, and return them on the agreed schedule.",
     },
   ];
 
@@ -54,15 +43,11 @@ export default function ApproachSection({ onOpenPlanCare }: ApproachSectionProps
           </div>
 
           <h2 className="font-serif text-[38px] sm:text-[48px] xl:text-[54px] leading-[1.08] text-[#4b2c69] font-medium tracking-[-0.02em] mb-4">
-            <span>You take care of business.</span>
-            <br />
-            <span className="italic font-normal text-[#8c68b2]">
-              <span className="heading-mark-lilac">Let&apos;s care for the</span> <span className="heading-mark-yellow not-italic">linen.</span>
-            </span>
+            <span>How your laundry is handled</span>
           </h2>
 
           <p className="text-[14.5px] sm:text-[16px] leading-[1.65] text-[#665c70] max-w-[620px]">
-            Professional laundry should make an essential operation easier to manage. The starting point is simple: understand your textiles, your volume and your expectations.
+            Here is what happens from the first conversation to the return of your clean laundry.
           </p>
         </div>
 
@@ -92,62 +77,22 @@ export default function ApproachSection({ onOpenPlanCare }: ApproachSectionProps
             </div>
           </div>
 
-          {/* Right Numbered Steps - Matching Reference Image 4 */}
-          <div className="lg:col-span-7 xl:col-span-7 flex flex-col divide-y divide-[#e4d9ee]">
-            {steps.map((step, index) => {
-              const isOpen = activeStep === index;
-              return (
-                <div
-                  key={step.number}
-                  className="py-8 sm:py-9 first:pt-2 cursor-pointer group transition-colors"
-                  onClick={() => setActiveStep(isOpen ? null : index)}
-                >
-                  <div className="flex items-start justify-between gap-6">
-                    <div className="flex items-start gap-6 sm:gap-8">
-                      {/* Number: 01, 02, 03 */}
-                      <span className="font-serif text-lg sm:text-xl font-medium text-[#8c68b2] pt-0.5 select-none">
-                        {step.number}
-                      </span>
-
-                      <div>
-                        {/* Step Title */}
-                        <h3 className="text-[17px] sm:text-[19px] font-medium text-[#4b2c69] group-hover:text-[#8c68b2] transition-colors mb-1.5">
-                          {step.title}
-                        </h3>
-
-                        {/* Step Subtitle */}
-                        <p className="text-[14px] sm:text-[15px] text-[#665c70] leading-relaxed">
-                          {step.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="p-1 rounded text-[#8c68b2] group-hover:bg-[#f0e8f7]/70 transition-colors">
-                      {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-                    </div>
+          <div className="lg:col-span-7 xl:col-span-7">
+            <ol className="divide-y divide-[#e4d9ee]">
+              {steps.map((step, index) => (
+                <li key={step.title} className="flex items-start gap-6 py-5 first:pt-2 sm:gap-8 sm:py-6">
+                  <span className="shrink-0 pt-0.5 text-xs font-semibold uppercase tracking-wide text-[#755397]">
+                    Step {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="mb-1.5 text-[17px] font-medium text-[#4b2c69] sm:text-[19px]">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#665c70]">{step.details}</p>
                   </div>
-
-                  {/* Expandable Deep Details */}
-                  {isOpen && (
-                    <div className="mt-5 sm:mt-6 pl-12 sm:pl-14 text-sm text-[#665c70] animate-fadeIn">
-                      <p className="leading-relaxed mb-4 text-[14px]">
-                        {step.details}
-                      </p>
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {step.metrics.map((metric) => (
-                          <span
-                            key={metric}
-                            className="text-[11px] font-medium tracking-wide uppercase px-2.5 py-1 bg-[#f0e8f7]/70 text-[#5d3a7a] rounded-sm border border-[#e8ddf2]/60"
-                          >
-                            ✓ {metric}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                </li>
+              ))}
+            </ol>
 
             {/* Bottom Consultation Link */}
             <div className="pt-8">

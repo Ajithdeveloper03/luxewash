@@ -8,7 +8,6 @@ import HeroSection from "@/components/HeroSection";
 import DeepStainWashSection from "@/components/DeepStainWashSection";
 import ApproachSection from "@/components/ApproachSection";
 import CommercialServicesSection from "@/components/CommercialServicesSection";
-import ClientTestimonials from "@/components/ClientTestimonials";
 import FAQSection from "@/components/FAQSection";
 import PureLinenTransformationSection from "@/components/PureLinenTransformationSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -22,12 +21,14 @@ export default function Home() {
 
   const openPlanCare = (industry?: string) => {
     const value = industry?.toLowerCase() ?? "";
-    const matchedIndustry = /health|medical|hospital/.test(value)
-      ? "Healthcare & Institutions"
+    const matchedIndustry = /health|medical|\bhospitals?\b/.test(value)
+      ? "Hospitals & Healthcare"
       : /restaurant|catering/.test(value)
       ? "Restaurants & Catering"
-      : /residen|home/.test(value)
-      ? "Residences"
+      : /home|household/.test(value)
+      ? "Homes & Households"
+      : /workwear|bulk linen/.test(value)
+      ? "Workwear & Bulk Linen"
       : /hotel|hospitality/.test(value)
       ? "Hotels & Resorts"
       : undefined;
@@ -48,9 +49,8 @@ export default function Home() {
       <div id="industries"><DeepStainWashSection /></div>
       <ScrollReveal><ApproachSection onOpenPlanCare={openPlanCare} /></ScrollReveal>
       <ScrollReveal><CommercialServicesSection onOpenQuote={openPlanCare} /></ScrollReveal>
-      <ScrollReveal><ClientTestimonials /></ScrollReveal>
       <ScrollReveal><FAQSection /></ScrollReveal>
-      <div id="partner-form"><PureLinenTransformationSection onOpenEnquiry={() => openPlanCare("Residences")} /></div>
+      <div id="partner-form"><PureLinenTransformationSection onOpenEnquiry={() => openPlanCare()} /></div>
       <ScrollReveal><SiteFooter /></ScrollReveal>
       {isPlanCareOpen && (
         <PlanCareModal

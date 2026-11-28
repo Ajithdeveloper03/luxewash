@@ -145,7 +145,7 @@ export default function PureLinenTransformationSection({ onOpenEnquiry }: PureLi
           />
         </div>
 
-        {/* MOVING TOWEL & BEDSHEET BUNDLE (z-20, passes BEHIND the z-30 center logo) */}
+        {/* Moving linen bundle passes behind the center logo. */}
         <div
           ref={itemGlideRef}
           style={{
@@ -155,19 +155,19 @@ export default function PureLinenTransformationSection({ onOpenEnquiry }: PureLi
           }}
           className="absolute z-20 pointer-events-none will-change-transform w-[115px] sm:w-[160px] md:w-[195px] lg:w-[230px] aspect-[4/3] flex items-center justify-center"
         >
-          {/* Left Side (t < 0.5): Dirty Towel & Bedsheet */}
+          {/* Before washing */}
           <img
             ref={dirtyImgRef}
             src={assetPath("/images/dirty-clothes.png")}
-            alt="Dirty towel and bedsheet before wash"
+            alt="Soiled linens before washing"
             className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)] select-none"
           />
 
-          {/* Right Side (t >= 0.5, after passing behind logo): Fresh & Clean Towel & Bedsheet */}
+          {/* After washing */}
           <img
             ref={freshImgRef}
             src={assetPath("/images/fresh-clothes.png")}
-            alt="Fresh neat and clean towel and bedsheet after wash"
+            alt="Freshly cleaned linens"
             style={{ opacity: 0 }}
             className="absolute inset-0 w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)] select-none"
           />
@@ -182,12 +182,12 @@ export default function PureLinenTransformationSection({ onOpenEnquiry }: PureLi
         </div>
 
         <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-          Crisp steam press for{" "}
-          <span className="text-amber-400">every towel & bedsheet</span>
+          Freshly washed.{" "}
+          <span className="text-amber-400">Crisply pressed.</span>
         </h2>
 
-        <p className="text-purple-100 text-base sm:text-lg font-medium leading-relaxed max-w-xl">
-          Soiled towels and bedsheets glide through our organic wash and emerge fresh, neat, and spotless.
+        <p className="linen-transformation-description text-purple-100 text-base sm:text-lg font-medium leading-relaxed max-w-xl">
+          We wash, steam-press, and fold your linens so they come back fresh and ready to use.
         </p>
 
         <div className="pt-1">

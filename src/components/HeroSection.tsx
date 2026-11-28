@@ -22,7 +22,7 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
             <div className="flex items-center gap-2.5 mb-5 sm:mb-7">
               <span className="w-6 h-[1.5px] bg-[#8c68b2]" />
               <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.24em] uppercase text-[#8c68b2]">
-                B2B LAUNDRY SERVICES
+                SCHEDULED LAUNDRY CARE
               </span>
             </div>
 
@@ -30,16 +30,16 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
             <h1 className="font-serif text-[30px] sm:text-[62px] xl:text-[74px] leading-[1.04] text-[#4b2c69] font-medium tracking-[-0.02em] mb-7">
               <span className="whitespace-nowrap">Dependable laundry.</span>
               <br />
-              <span className="whitespace-nowrap">Built for business.</span>
+              <span className="whitespace-nowrap">Care for every</span>
               <br />
               <span className="italic font-normal text-[#8c68b2] whitespace-nowrap">
-                Residences, too.
+                fabric.
               </span>
             </h1>
 
             {/* Subtitle Paragraph */}
             <p className="text-[15px] sm:text-[17px] leading-[1.65] text-[#665c70] max-w-[480px] mb-9 font-normal">
-              Reliable scheduled laundry for hotels, healthcare, restaurants, uniforms, and other businesses. Residential laundry is also available.
+              Scheduled pickups and deliveries for hotels, healthcare facilities, restaurants, workwear programs, and households.
             </p>
 
             {/* CTA Group: Let's talk laundry ↗ & Explore industry solutions ↓ */}
@@ -49,7 +49,7 @@ export default function HeroSection({ onOpenPlanCare }: HeroSectionProps) {
                 onClick={onOpenPlanCare}
                 className="brand-button group inline-flex items-center justify-center gap-3 border px-7 py-3.5 rounded text-[13.5px] font-medium tracking-wide transition-all duration-200"
               >
-                <span>Request a B2B Quote</span>
+                <span>Request a Laundry Quote</span>
                 <ArrowUpRight className="w-4 h-4 text-[#e8ddf2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 

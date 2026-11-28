@@ -34,6 +34,10 @@ p {
   text-align: justify !important;
 }
 
+.linen-transformation-description {
+  text-align: center !important;
+}
+
 .font-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
@@ -186,22 +190,6 @@ p {
   background: #80669a;
 }
 
-.testimonial-marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-}
-
-.testimonial-track {
-  display: flex;
-  width: max-content;
-  gap: 1rem;
-  animation: testimonial-scroll 32s linear infinite;
-}
-
-.testimonial-track:hover {
-  animation-play-state: paused;
-}
-
 .scroll-reveal {
   opacity: 0;
   filter: blur(5px);
@@ -214,20 +202,7 @@ p {
 .scroll-reveal-right { transform: translateX(38px); }
 .scroll-reveal.is-visible { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 
-@keyframes testimonial-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 0.5rem));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .testimonial-track {
-    animation: none;
-  }
-
   .scroll-reveal,
   .scroll-reveal-up,
   .scroll-reveal-left,

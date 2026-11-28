@@ -9,10 +9,10 @@ interface IndustrialHeroBannerProps {
 
 export default function IndustrialHeroBanner({ onOpenQuote }: IndustrialHeroBannerProps) {
   const specs = [
-    { label: "B2B Services", value: "85%" },
-    { label: "Residences", value: "15%" },
-    { label: "Collection", value: "Scheduled" },
-    { label: "Commercial Care", value: "Made to Fit" },
+    { label: "Pickup", value: "Scheduled" },
+    { label: "Fabric Care", value: "Tailored" },
+    { label: "Linen Finishing", value: "Press & Fold" },
+    { label: "Delivery", value: "Arranged" },
   ];
 
   return (
@@ -49,21 +49,21 @@ export default function IndustrialHeroBanner({ onOpenQuote }: IndustrialHeroBann
           {/* Small Top Badge */}
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#a98ac7]/50 bg-[#4b2c69]/70 px-3 py-1 text-[10.5px] font-sans font-semibold uppercase tracking-[0.2em] text-[#e8ddf2] shadow-sm backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[#c3addb] animate-pulse" />
-            <span>B2B Laundry Solutions</span>
+            <span>Professional Laundry Services</span>
           </div>
 
           {/* Headline - High contrast with drop shadow */}
           <h1 className="font-serif text-[38px] sm:text-[50px] xl:text-[60px] leading-[1.08] text-white font-medium tracking-[-0.02em] mb-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-            Commercial Laundry <br />
-            <span className="heading-mark-yellow">Built for Business</span> <br />
+            Professional Laundry <br />
+            <span className="heading-mark-yellow">Built Around</span> <br />
             <span className="heading-mark-lilac not-italic font-normal">
-              &amp; Residences
+              Your Schedule
             </span>
           </h1>
 
           {/* Short, Concise Description */}
           <p className="mb-6 max-w-[560px] text-[14.5px] font-normal leading-[1.7] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] sm:text-[16px]">
-            Reliable B2B laundry for hotels, healthcare, uniforms, and restaurants, with residential laundry available too. We tailor collection and delivery to each customer&apos;s needs.
+            Scheduled laundry for hotels and resorts, hospitals and healthcare facilities, restaurants, workwear programs, and households.
           </p>
 
           {/* CTA Buttons */}

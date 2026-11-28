@@ -21,7 +21,6 @@ export default function Navbar({ onOpenPlanCare }: NavbarProps) {
           <Link href="#hospitality">Hospitality</Link>
           <Link href="#industries">Industries</Link>
           <Link href="#services">Services</Link>
-          <Link href="#testimonials">Testimonials</Link>
           <button type="button" onClick={() => onOpenPlanCare()} className="brand-button rounded border px-5 py-3 text-base transition-colors">
             Plan Your Care
           </button>

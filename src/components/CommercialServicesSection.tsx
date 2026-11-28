@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { assetPath } from "@/lib/site";
-import { ArrowUpRight, Bed, Stethoscope, House, Shirt, ShieldCheck, Clock, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Bed, Stethoscope, House, Shirt, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 interface CommercialServicesSectionProps {
   onOpenQuote: (serviceName?: string) => void;
@@ -13,8 +13,8 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
   const services = [
     {
       id: "hospitality",
-      title: "Hotel & Hospitality Laundry",
-      category: "HOTEL & HOSPITALITY",
+      title: "Hotels & Resorts",
+      category: "HOSPITALITY LAUNDRY",
       description:
         "Professional cleaning and care for bedsheets, pillowcases, towels, duvet covers, bath linen and hospitality textiles with pristine, wrinkle-free presentation.",
       icon: <Bed className="w-6 h-6 text-[#c3addb]" />,
@@ -27,8 +27,8 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
     },
     {
       id: "healthcare",
-      title: "Hospital & Healthcare Laundry",
-      category: "HEALTHCARE & MEDICAL",
+      title: "Hospitals & Healthcare",
+      category: "HEALTHCARE LAUNDRY",
       description:
         "Hygienic laundry services for hospital linen, patient garments, and staff scrubs with handling procedures rigorously aligned with medical facility standards.",
       icon: <Stethoscope className="w-6 h-6 text-[#c3addb]" />,
@@ -40,11 +40,11 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
       turnaround: "HLAC & CDC Aligned",
     },
     {
-      id: "uniforms",
-      title: "Uniform & Bulk Linen Processing",
-      category: "ENTERPRISE & WORKWEAR",
+      id: "workwear",
+      title: "Workwear & Bulk Linen",
+      category: "WORKWEAR PROCESSING",
       description:
-        "High-volume processing for corporate workwear, staff uniforms, and commercial textiles with custom collection frequencies and reliable delivery schedules.",
+        "High-volume processing for staff apparel, workwear, and commercial textiles with custom collection frequencies and reliable delivery schedules.",
       icon: <Shirt className="w-6 h-6 text-[#c3addb]" />,
       features: [
         "Optional RFID & barcode piece-level tracking",
@@ -54,11 +54,11 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
       turnaround: "Scheduled Weekly / Bi-Weekly",
     },
     {
-      id: "residential",
-      title: "Residential Laundry Care",
-      category: "RESIDENTIAL SERVICE",
+      id: "household",
+      title: "Homes & Households",
+      category: "HOUSEHOLD LAUNDRY",
       description:
-        "Laundry care for residential customers, including everyday garments, bed linen, towels, and household textiles, with convenient collection arranged around your routine.",
+        "Care for everyday garments, bedding, towels, and household textiles, with collection and delivery arranged around your routine.",
       icon: <House className="w-6 h-6 text-[#c3addb]" />,
       features: [
         "Care for everyday garments and linen",
@@ -86,21 +86,17 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
           <div className="flex items-center gap-2.5 mb-3">
             <span className="w-6 h-[1.5px] bg-[#8c68b2]" />
             <span className="text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.2em] uppercase text-[#8c68b2]">
-              COMMERCIAL &amp; RESIDENTIAL LAUNDRY
+              LAUNDRY SERVICES
             </span>
           </div>
 
           <h2 className="font-serif text-[30px] sm:text-[36px] xl:text-[40px] leading-[1.1] text-[#4b2c69] font-medium tracking-[-0.02em] mb-3">
-            <span>B2B laundry that keeps </span>
-            <span className="heading-mark-lilac">operations running</span>
-            <br />
-            <span className="italic font-normal text-[#8c68b2]">
-              <span className="heading-mark-yellow not-italic">residential care</span>, too.
-            </span>
+            <span>Laundry care for </span>
+            <span className="heading-mark-lilac">everyday needs</span>
           </h2>
 
           <p className="text-[13px] sm:text-[14px] leading-[1.65] text-[#665c70]">
-            We focus on reliable B2B laundry for hotels, healthcare, uniforms, and restaurants. Residential laundry is also available, with collection and delivery tailored to your needs.
+            From guest linens and patient bedding to staff apparel and everyday washing, we tailor pickup and delivery to your schedule.
           </p>
           </div>
 
@@ -133,12 +129,7 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${index % 2 === 0 ? "bg-[#f4c84a]/60" : "bg-[#c3addb]/50"}`}>
                   {React.cloneElement(srv.icon, { className: "h-5 w-5 text-[#4b2c69]" })}
                 </span>
-                <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#755397]">
-                    CATEGORY {index + 1}
-                  </span>
-                  <span className="mt-1 block text-sm font-semibold leading-tight">{srv.title}</span>
-                </span>
+                <span className="text-sm font-semibold leading-tight">{srv.title}</span>
               </button>
             ))}
           </div>
@@ -199,13 +190,12 @@ export default function CommercialServicesSection({ onOpenQuote }: CommercialSer
               >
                 Request Service Arrangement
               </button>
-              <button
-                type="button"
-                onClick={() => onOpenQuote()}
-                className="border border-[#a98ac7]/40 hover:border-[#c3addb] text-white px-6 py-3.5 rounded text-xs sm:text-sm font-medium transition-colors"
+              <a
+                href="#approach"
+                className="inline-flex items-center border border-[#a98ac7]/40 hover:border-[#c3addb] text-white px-6 py-3.5 rounded text-xs sm:text-sm font-medium transition-colors"
               >
                 Our 4-Step Process
-              </button>
+              </a>
             </div>
 
           </div>
